@@ -2,7 +2,7 @@
 (function(){
 const U=G+"Update_v42.40",add=(id,...q)=>{const S=SEASONS.find(s=>s.id===id);if(!S)throw new Error("no group "+id);S.qs.push(...q)};
 add("SPRITES",
- ["e","Which Sprite won the Design A Sprite contest?","Honey Sprite",["Pond Sprite","Duck Sprite","Fishy Sprite"],"It arrived in Update v42.40.",U],
+ ["e","Which of these Sprites was one of the Design A Sprite contest winners?","Honey Sprite",["Boss Sprite","Duck Sprite","Fishy Sprite"],"It was one of five winners, along with the Pond, X-Ray, Dumpster Dive and Onigiri Sprites.",U],
  ["m","What can the Honey Sprite spawn where your ranged shots hit?","Bees",["Honey traps","Flowers","Wasp nests"],"It came from the Design A Sprite contest.",U],
  ["m","What does the Quack Sprite do whenever it gains Sprite XP?","Gives every Sprite you carry extra Sprite XP",["Quacks to reveal enemies","Doubles your Sprite Dust","Levels up your weapons"],"It was the final Sprite Mastery reward page's prize.",U],
  ["h","What does the One Wish Willow Sprite do to enemies you eliminate?","Extracts their equipped Sprites",["Steals their weapons","Turns them into props","Freezes their Sprites"],"It also pushes nearby enemies away when you take damage.",U],

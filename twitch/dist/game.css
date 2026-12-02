@@ -126,6 +126,10 @@ footer{color:#fff;font-size:13px;text-align:center;text-shadow:0 1px 2px rgba(0,
 @keyframes vrPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.vr,.vr-title{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body.confetti-on .fn-clouds,body.confetti-on .pk-grass,body.confetti-on .ev-aurora{animation-play-state:paused!important}
+
+html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 /* VOICE: loud, playful, lobby-on-match-day.
    IDEA: the battle-royale match itself: you skydive in, the storm closes, elims pop in the feed, you place.
    PICTURE: cartoon sky with drifting clouds over a purple storm wall; item-shop rarity tiles.
@@ -134,12 +138,12 @@ footer{color:#fff;font-size:13px;text-align:center;text-shadow:0 1px 2px rgba(0,
 :root{--storm:#7b2ff7;--storm2:#c04bff;--shield:#3fb6ff;--dmg:#ffe14a}
 html{background:#0f4fc4 linear-gradient(180deg,#0f4fc4 0%,#2f86f0 45%,#7cc4ff 85%,#c9e7ff 100%) fixed;min-height:100%}
 body{background:transparent;overflow-x:clip}
-.fn-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fn-sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden}.fn-cw{position:absolute;inset:0}
 .fn-sky::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 14deg)}
-.fn-clouds{position:absolute;left:0;width:200%;height:100%;display:flex;animation:fnDrift 140s linear infinite}
+.fn-clouds{position:absolute;left:0;width:200%;height:100%;display:flex;animation:fnDrift 140s linear infinite;will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
 .fn-clouds.b{animation-duration:80s;opacity:.9}
 .fn-clouds svg{width:50%;height:100%;flex:none}
-@keyframes fnDrift{to{transform:translateX(-50%)}}
+@keyframes fnDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .fn-storm{position:absolute;left:0;right:0;bottom:0;height:22vh;min-height:120px;
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 10px,transparent 10px 34px),linear-gradient(180deg,rgba(123,47,247,0) 0%,rgba(123,47,247,.55) 35%,#4a12a8 100%);
   background-size:120px 100%,auto;animation:fnStorm 3s linear infinite;

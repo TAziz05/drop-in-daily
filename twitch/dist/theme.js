@@ -5,13 +5,13 @@ const cloud=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity=
 /* Clouds are laid out to fit the screen: each one stays fully in view top to bottom, and a cloud drifting
    past the edge carries on from the other side, so none get sliced in half. They also stay above the island and the storm. */
 const CLOUDS=[[[120,140,.8,.55],[520,90,.6,.5],[820,240,.9,.5],[300,420,.7,.45]],[[80,560,1.3,.95],[460,330,1.1,.9],[760,620,1.5,.95],[960,150,.9,.85]]];
-const layer=(list)=>{const W=innerWidth||1000,H=innerHeight||800,k=Math.max(W/1000,H/800),vw=W/k,vh=H/k,m=Math.min(1,Math.sqrt(vw/1000));
+const layer=(list)=>{const W=innerWidth||1000,H=Math.max(innerHeight,(sky&&sky.clientHeight)||0)||800,k=Math.max(W/1000,H/800),vw=W/k,vh=H/k,m=Math.min(1,Math.sqrt(vw/1000));
   const g=list.map(([x,y,sc,o])=>{const c=sc*m,X=x*vw/1000,Y=Math.min(Math.max(y*vh/800,52*c+10),vh*(W<600?.62:.66)-38*c);return [X-vw,X,X+vw].map(xx=>cloud(xx.toFixed(1),Y.toFixed(1),c.toFixed(3),o)).join("")}).join("");
   const one=`<svg viewBox="0 0 ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`;return one+one};
 const sky=document.createElement("div");sky.className="fn-sky";sky.setAttribute("aria-hidden","true");
-sky.innerHTML=`<div class="fn-clouds">${layer(CLOUDS[0])}</div>
- <div class="fn-clouds b">${layer(CLOUDS[1])}</div><div class="fn-storm"></div>`;
-{let cw=innerWidth,ch=innerHeight,tm;addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Math.abs(innerWidth-cw)<2&&Math.abs(innerHeight-ch)<80)return;cw=innerWidth;ch=innerHeight;
+sky.innerHTML=`<div class="fn-cw"><div class="fn-clouds">${layer(CLOUDS[0])}</div>
+ <div class="fn-clouds b">${layer(CLOUDS[1])}</div></div><div class="fn-storm"></div>`;
+{let cw=innerWidth,ch=innerHeight,tm;addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Math.abs(innerWidth-cw)<2)return;cw=innerWidth;ch=innerHeight;
   sky.querySelectorAll(".fn-clouds").forEach((d,i)=>d.innerHTML=layer(CLOUDS[i]))},200)})}
 document.body.prepend(sky);
 const feed=document.createElement("div");feed.className="fn-feed";feed.setAttribute("aria-hidden","true");document.body.appendChild(feed);
@@ -148,7 +148,7 @@ html{background:var(--sky-top) linear-gradient(180deg,var(--sky-top) 0%,var(--sk
 @keyframes fnTwinkle{50%{opacity:.4}}
 .fn-moon{position:absolute;left:var(--moon-x,82vw);top:var(--moon-y,7vh);margin:-37px 0 0 -37px;width:74px;height:74px;opacity:calc((var(--night) - .45)*2.2);filter:drop-shadow(0 0 14px rgba(255,246,210,.35)) drop-shadow(0 0 36px rgba(200,220,255,.2))}
 .fn-moon svg{width:100%;height:100%;display:block}
-.fn-clouds{filter:brightness(calc(1 - var(--night)*.5)) saturate(calc(1 - var(--night)*.4)) sepia(calc(var(--warm)*.4))}
+.fn-cw{filter:brightness(calc(1 - var(--night)*.5)) saturate(calc(1 - var(--night)*.4)) sepia(calc(var(--warm)*.4))}
 .fn-isle{position:absolute;left:0;right:0;bottom:15vh;height:16vh;min-height:70px}
 .fn-isle svg{width:100%;height:100%;display:block}
 .fn-isle .far{fill:var(--isle,#6fa7c9)}.fn-isle .near{fill:var(--isle2,#4f8f8a)}

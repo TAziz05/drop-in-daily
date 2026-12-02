@@ -106,8 +106,8 @@ function spawnCrate(){
     setTimeout(()=>{c.remove();schedule()},320);
     toast("Supply drop!","Loot fact: "+fact(),"#59a8ff",10000);secret("crate");setTimeout(()=>window.__locker&&window.__locker.collect(window.__lastFact),1200)};
 }
-function schedule(ms){setTimeout(spawnCrate,ms||90000+Math.random()*60000)}
-schedule(25000);
+function schedule(ms){setTimeout(spawnCrate,ms||180000+Math.random()*120000)}
+schedule(45000);
 
 // No supply drops during a game: a falling crate is cleared away when a question starts.
 const _qe=question;question=function(){_qe.apply(this,arguments);hideCrate()};
@@ -378,7 +378,7 @@ YS.checkFirst=async function(onWin){
    Daily set, which also earns a Battle Star). Fill a season's pass to reach MAX TIER.
    Topic questions (weapons, bosses, Sprites, fishing and so on) fill 8 Locker slots that upgrade in rarity as you go. */
 {const LKEY="dropin:locker",SEAS=DATA.seasons||[];
- const CHAPTERS=[...new Set(SEAS.map(g=>g.ch).filter(c=>/^Chapter \d+$/.test(c)))].sort((a,b)=>parseInt(a.slice(8))-parseInt(b.slice(8))).concat(SEAS.some(g=>g.ch==="Fortnite OG")?["Fortnite OG"]:[]);
+ const CHAPTERS=[...new Set(SEAS.map(g=>g.ch).filter(c=>/^Chapter \d+$/.test(c)))].sort((a,b)=>parseInt(a.slice(8))-parseInt(b.slice(8))).concat(SEAS.some(g=>g.ch==="Infinite")?["Infinite"]:[]).concat(SEAS.some(g=>g.ch==="Fortnite OG")?["Fortnite OG"]:[]);
  const PASS=SEAS.filter(g=>CHAPTERS.includes(g.ch));
  const PREFIX=id=>id.replace(/-[^-]*$/,"");
  const QN={};Q.forEach(q=>{if(q.era)QN[q.era]=(QN[q.era]||0)+1});
@@ -488,14 +488,21 @@ YS.checkFirst=async function(onWin){
    app.querySelectorAll(".lk-chs button").forEach(b=>b.onclick=()=>{ch=+b.dataset.c;render()});
    app.querySelectorAll(".lk-pass").forEach(b=>b.onclick=()=>card(b.dataset.id));
  }
+ /* play the questions of a Battle Pass you haven't hit yet (up to 25 a round) */
+ const missingOf=id=>Q.filter(q=>q.era===id&&(lk[q.id]||0)<2);
+ function playMissing(id){const g=SEAS.find(x=>x.id===id),m=missingOf(id);if(!m.length)return;
+   S={mode:"season",filter:{ch:g.ch,s:id},size:Math.min(25,m.length),title:(g.ch==="Fortnite OG"?"Fortnite OG":`${g.ch.replace("Chapter ","Ch ")} ${g.name}`)+" · Missing",
+      qs:shuffle(m).slice(0,25).map(q=>withOpts(q)),i:0,marks:[],again:()=>playMissing(id)};
+   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected","false"));scrollTo({top:0});question()}
  function card(id){const g=SEAS.find(x=>x.id===id),n=QN[id],t=tier(id),col=passCol(t,n)||["#9aa4b4","#6b7486"];let c=0,s=0;
    for(const k in lk){const q=QBYID[k];if(q&&q.era===id){if(lk[k]>=2)c++;else s++}}
    const o=document.createElement("div");o.className="lk-pop";
    o.innerHTML=`<div class="lk-card" role="dialog" aria-label="${esc(g.sub)}"><div class="top" style="--r1:${col[0]};--r2:${col[1]}"><div style="font-family:var(--cond);font-weight:700;letter-spacing:.6px;text-transform:uppercase">${esc(g.ch)} · ${esc(g.name)}</div><h3>${esc(g.sub)}</h3></div>
     <p style="font-size:20px;margin-top:14px">${t>=n?"MAX TIER":`Tier ${t} of ${n}`}</p><p>${c} hit${c===1?"":"s"} · ${s} miss${s===1?"":"es"} so far · ★ ${stars(id)} Battle Star${stars(id)===1?"":"s"}</p>
     <p style="font-weight:500;color:#5a6a85">Questions about this season turn up in the Daily Drop, Endless and Chapters &amp; Seasons.</p>
-    <button class="btn" type="button" style="margin:6px 0 16px">Close</button></div>`;
-   document.body.appendChild(o);const close=()=>o.remove();o.onclick=ev=>{if(ev.target===o)close()};o.querySelector(".btn").onclick=close}
+    ${missingOf(id).length?`<button class="btn lk-miss" type="button" style="margin:4px 0 0">Play what's missing (${missingOf(id).length>25?"25 of "+missingOf(id).length:missingOf(id).length})</button>`:"<p style=\"font-weight:700\">Every question here is a hit!</p>"}
+    <button class="btn ghost lk-close" type="button" style="margin:6px 0 16px">Close</button></div>`;
+   document.body.appendChild(o);const close=()=>o.remove();o.onclick=ev=>{if(ev.target===o)close()};o.querySelector(".lk-close").onclick=close;const pm=o.querySelector(".lk-miss");if(pm)pm.onclick=()=>{close();playMissing(id)}}
  const tab=document.createElement("button");tab.className="tab";tab.setAttribute("role","tab");tab.id="tab-locker";tab.dataset.v="locker";tab.textContent="Locker";
  const achT=document.getElementById("tab-ach");achT?achT.before(tab):document.querySelector(".tabs").appendChild(tab);
  tab.onclick=()=>{S=null;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===tab)));render();scrollTo({top:0})};

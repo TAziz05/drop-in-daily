@@ -132,6 +132,10 @@ footer{color:#fff;font-size:13px;text-align:center;text-shadow:0 1px 2px rgba(0,
 @keyframes vrPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.vr,.vr-title{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body.confetti-on .fn-clouds,body.confetti-on .pk-grass,body.confetti-on .ev-aurora{animation-play-state:paused!important}
+
+html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 </style>
 
 <div class="wrap">
@@ -301,7 +305,7 @@ function answer(btn){
   nb.onclick=()=>{if(last){if(S.mode==="daily")store.set(keyFor(S.t),{marks:S.marks,ids:S.qs.map(x=>x.id)});if(S.mode==="main")store.set(keyFor("main"),{marks:S.marks,ids:S.qs.map(x=>x.id)});if(S.mode==="main"&&window.dropinDone)try{window.dropinDone(S.marks,S.qs.map(x=>x.id))}catch(e){}results(true)}else{S.i++;question()}};
   nb.focus();
 }
-function rank(n,total){const p=n/total;return p===1?"Victory Royale!":p>=.8?"Top 2":p>=.6?"Top 10":p>=.4?"Top 25":p>0?"Landed hot":"Eliminated"}
+function rank(n,total){const p=n/total;return p===1?"Victory Royale!":p>=.8?"So close!":p>=.6?"Strong finish":p>=.4?"Made it mid-game":p>0?"Landed hot":"Eliminated"}
 // Everything played today, in order: Daily Drop, then Easy, Medium, Hard, Impossible.
 function shareAllText(){
   const rows=[["main","Daily Drop"],...Object.keys(TIERS).map(t=>[t,`${TIERS[t].label} (${TIERS[t].tier})`])]
@@ -323,22 +327,24 @@ function wireShareAll(){const b=document.getElementById("copy-all");if(b)b.oncli
 const REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function confetti(ms=2600,count=170){
   if(REDUCED)return;
-  const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
-  const x=c.getContext("2d"),dpr=Math.min(1.5,window.devicePixelRatio||1);
-  if(innerWidth<700)count=Math.round(count*.6);
-  const size=()=>{c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
-  const cols=["#ffd53d","#3d8bff","#b36bff","#ff5fa2","#4fd06b","#ffffff","#ff8a3d"];
-  const P=Array.from({length:count},()=>({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.35+Math.random()*40,
+  const phone=innerWidth<700;count=Math.round(count*(phone?.4:.75));
+  // one canvas at a time: a second burst just adds pieces to the one already falling
+  const C=confetti.live;if(C){C.add(count);C.until=Math.max(C.until,performance.now()+ms);return}
+  const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);document.body.classList.add("confetti-on");
+  const x=c.getContext("2d"),dpr=phone?1:Math.min(1.25,window.devicePixelRatio||1);
+  const size=()=>{c.width=innerWidth*dpr;c.height=innerHeight*dpr};size();addEventListener("resize",size);
+  const cols=["#ffd53d","#3d8bff","#b36bff","#ff5fa2","#4fd06b","#ffffff","#ff8a3d"];const P=[];
+  const add=n=>{for(let k=0;k<n;k++)P.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.35+Math.random()*40,
     vx:(Math.random()-.5)*11,vy:-(7+Math.random()*9),w:6+Math.random()*7,h:9+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.35,
-    c:cols[Math.random()*cols.length|0],round:Math.random()<.25}));
-  const t0=performance.now();
-  (function frame(t){let el=t-t0;x.clearRect(0,0,innerWidth,innerHeight);
-    x.globalAlpha=Math.max(0,1-Math.max(0,el-ms+700)/700);let live=0;
-    for(const p of P){if(p.y>innerHeight+40)continue;live++;p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
-      const co=Math.cos(p.r),si=Math.sin(p.r);x.setTransform(dpr*co,dpr*si,-dpr*si,dpr*co,dpr*p.x,dpr*p.y);x.fillStyle=p.c;
-      if(p.round)x.fillRect(-p.w/3,-p.w/3,p.w/1.5,p.w/1.5);else x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)))}
-    x.setTransform(dpr,0,0,dpr,0,0);if(!live)el=ms;
-    if(el<ms)requestAnimationFrame(frame);else{removeEventListener("resize",size);c.remove()}})(t0);
+    c:Math.random()*cols.length|0,round:Math.random()<.25})};add(count);
+  const st=confetti.live={add,until:performance.now()+ms};let last=performance.now();
+  (function frame(t){const dt=Math.min(3,(t-last)/16.67);last=t;const left=st.until-t;
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.globalAlpha=Math.max(0,Math.min(1,left/700));
+    let live=0;for(let ci=0;ci<cols.length;ci++){x.fillStyle=cols[ci];
+      for(const p of P){if(p.c!==ci||p.y>innerHeight+40)continue;live++;p.vy+=.28*dt;p.vx*=Math.pow(.99,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+        const co=Math.cos(p.r),si=Math.sin(p.r);x.setTransform(dpr*co,dpr*si,-dpr*si,dpr*co,dpr*p.x,dpr*p.y);
+        if(p.round)x.fillRect(-p.w/3,-p.w/3,p.w/1.5,p.w/1.5);else x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)))}}
+    if(live&&left>0)requestAnimationFrame(frame);else{removeEventListener("resize",size);c.remove();confetti.live=null;document.body.classList.remove("confetti-on")}})(last);
 }
 const allPerfectToday=()=>["main","e","m","h","x"].every(k=>{const d=store.get(keyFor(k));return d&&d.marks&&d.marks.length&&d.marks.every(Boolean)});
 function victory(){
@@ -366,7 +372,7 @@ function results(fresh){
    <div class="row"><button class="btn" id="copy">Copy result</button>${S.mode!=="daily"&&S.mode!=="main"?`<button class="btn ghost" id="again">${S.mode==="where"?"Play 10 more":"Play this set again"}</button>`:""}<button class="btn ghost" id="back">${S.mode==="main"?"Play by difficulty":S.mode==="daily"?"Try another difficulty":S.mode==="where"?"Back to Where Am I?":"Pick another season"}</button><span class="toast" id="toast"></span></div>${S.mode==="daily"||S.mode==="main"?shareAllBlock():""}`;
   wireShareAll();
   document.getElementById("back").onclick=()=>setView(S.mode==="main"||S.mode==="daily"?"daily":S.mode==="where"?"where":"seasons");
-  const again=document.getElementById("again");if(again)again.onclick=()=>S.mode==="where"?startWhere(S.size):startSeason(S.filter,S.size);
+  const again=document.getElementById("again");if(again)again.onclick=()=>S.again?S.again():S.mode==="where"?startWhere(S.size):startSeason(S.filter,S.size);
   if(fresh&&total>0&&n===total)celebrate(S.mode==="main"||S.mode==="daily");
   document.getElementById("copy").onclick=()=>{const t=document.getElementById("toast");
     navigator.clipboard.writeText(share).then(()=>t.textContent="Copied").catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("share"));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent="Selected; press Ctrl/Cmd+C"})};
@@ -551,12 +557,12 @@ setView("main");
 :root{--storm:#7b2ff7;--storm2:#c04bff;--shield:#3fb6ff;--dmg:#ffe14a}
 html{background:#0f4fc4 linear-gradient(180deg,#0f4fc4 0%,#2f86f0 45%,#7cc4ff 85%,#c9e7ff 100%) fixed;min-height:100%}
 body{background:transparent;overflow-x:clip}
-.fn-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fn-sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden}.fn-cw{position:absolute;inset:0}
 .fn-sky::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 14deg)}
-.fn-clouds{position:absolute;left:0;width:200%;height:100%;display:flex;animation:fnDrift 140s linear infinite}
+.fn-clouds{position:absolute;left:0;width:200%;height:100%;display:flex;animation:fnDrift 140s linear infinite;will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
 .fn-clouds.b{animation-duration:80s;opacity:.9}
 .fn-clouds svg{width:50%;height:100%;flex:none}
-@keyframes fnDrift{to{transform:translateX(-50%)}}
+@keyframes fnDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .fn-storm{position:absolute;left:0;right:0;bottom:0;height:22vh;min-height:120px;
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 10px,transparent 10px 34px),linear-gradient(180deg,rgba(123,47,247,0) 0%,rgba(123,47,247,.55) 35%,#4a12a8 100%);
   background-size:120px 100%,auto;animation:fnStorm 3s linear infinite;
@@ -682,13 +688,13 @@ const cloud=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity=
 /* Clouds are laid out to fit the screen: each one stays fully in view top to bottom, and a cloud drifting
    past the edge carries on from the other side, so none get sliced in half. They also stay above the island and the storm. */
 const CLOUDS=[[[120,140,.8,.55],[520,90,.6,.5],[820,240,.9,.5],[300,420,.7,.45]],[[80,560,1.3,.95],[460,330,1.1,.9],[760,620,1.5,.95],[960,150,.9,.85]]];
-const layer=(list)=>{const W=innerWidth||1000,H=innerHeight||800,k=Math.max(W/1000,H/800),vw=W/k,vh=H/k,m=Math.min(1,Math.sqrt(vw/1000));
+const layer=(list)=>{const W=innerWidth||1000,H=Math.max(innerHeight,(sky&&sky.clientHeight)||0)||800,k=Math.max(W/1000,H/800),vw=W/k,vh=H/k,m=Math.min(1,Math.sqrt(vw/1000));
   const g=list.map(([x,y,sc,o])=>{const c=sc*m,X=x*vw/1000,Y=Math.min(Math.max(y*vh/800,52*c+10),vh*(W<600?.62:.66)-38*c);return [X-vw,X,X+vw].map(xx=>cloud(xx.toFixed(1),Y.toFixed(1),c.toFixed(3),o)).join("")}).join("");
   const one=`<svg viewBox="0 0 ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`;return one+one};
 const sky=document.createElement("div");sky.className="fn-sky";sky.setAttribute("aria-hidden","true");
-sky.innerHTML=`<div class="fn-clouds">${layer(CLOUDS[0])}</div>
- <div class="fn-clouds b">${layer(CLOUDS[1])}</div><div class="fn-storm"></div>`;
-{let cw=innerWidth,ch=innerHeight,tm;addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Math.abs(innerWidth-cw)<2&&Math.abs(innerHeight-ch)<80)return;cw=innerWidth;ch=innerHeight;
+sky.innerHTML=`<div class="fn-cw"><div class="fn-clouds">${layer(CLOUDS[0])}</div>
+ <div class="fn-clouds b">${layer(CLOUDS[1])}</div></div><div class="fn-storm"></div>`;
+{let cw=innerWidth,ch=innerHeight,tm;addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Math.abs(innerWidth-cw)<2)return;cw=innerWidth;ch=innerHeight;
   sky.querySelectorAll(".fn-clouds").forEach((d,i)=>d.innerHTML=layer(CLOUDS[i]))},200)})}
 document.body.prepend(sky);
 const feed=document.createElement("div");feed.className="fn-feed";feed.setAttribute("aria-hidden","true");document.body.appendChild(feed);
@@ -825,7 +831,7 @@ html{background:var(--sky-top) linear-gradient(180deg,var(--sky-top) 0%,var(--sk
 @keyframes fnTwinkle{50%{opacity:.4}}
 .fn-moon{position:absolute;left:var(--moon-x,82vw);top:var(--moon-y,7vh);margin:-37px 0 0 -37px;width:74px;height:74px;opacity:calc((var(--night) - .45)*2.2);filter:drop-shadow(0 0 14px rgba(255,246,210,.35)) drop-shadow(0 0 36px rgba(200,220,255,.2))}
 .fn-moon svg{width:100%;height:100%;display:block}
-.fn-clouds{filter:brightness(calc(1 - var(--night)*.5)) saturate(calc(1 - var(--night)*.4)) sepia(calc(var(--warm)*.4))}
+.fn-cw{filter:brightness(calc(1 - var(--night)*.5)) saturate(calc(1 - var(--night)*.4)) sepia(calc(var(--warm)*.4))}
 .fn-isle{position:absolute;left:0;right:0;bottom:15vh;height:16vh;min-height:70px}
 .fn-isle svg{width:100%;height:100%;display:block}
 .fn-isle .far{fill:var(--isle,#6fa7c9)}.fn-isle .near{fill:var(--isle2,#4f8f8a)}
@@ -1020,8 +1026,8 @@ function spawnCrate(){
     setTimeout(()=>{c.remove();schedule()},320);
     toast("Supply drop!","Loot fact: "+fact(),"#59a8ff",10000);secret("crate");setTimeout(()=>window.__locker&&window.__locker.collect(window.__lastFact),1200)};
 }
-function schedule(ms){setTimeout(spawnCrate,ms||90000+Math.random()*60000)}
-schedule(25000);
+function schedule(ms){setTimeout(spawnCrate,ms||180000+Math.random()*120000)}
+schedule(45000);
 
 // No supply drops during a game: a falling crate is cleared away when a question starts.
 const _qe=question;question=function(){_qe.apply(this,arguments);hideCrate()};
@@ -1292,7 +1298,7 @@ YS.checkFirst=async function(onWin){
    Daily set, which also earns a Battle Star). Fill a season's pass to reach MAX TIER.
    Topic questions (weapons, bosses, Sprites, fishing and so on) fill 8 Locker slots that upgrade in rarity as you go. */
 {const LKEY="dropin:locker",SEAS=DATA.seasons||[];
- const CHAPTERS=[...new Set(SEAS.map(g=>g.ch).filter(c=>/^Chapter \d+$/.test(c)))].sort((a,b)=>parseInt(a.slice(8))-parseInt(b.slice(8))).concat(SEAS.some(g=>g.ch==="Fortnite OG")?["Fortnite OG"]:[]);
+ const CHAPTERS=[...new Set(SEAS.map(g=>g.ch).filter(c=>/^Chapter \d+$/.test(c)))].sort((a,b)=>parseInt(a.slice(8))-parseInt(b.slice(8))).concat(SEAS.some(g=>g.ch==="Infinite")?["Infinite"]:[]).concat(SEAS.some(g=>g.ch==="Fortnite OG")?["Fortnite OG"]:[]);
  const PASS=SEAS.filter(g=>CHAPTERS.includes(g.ch));
  const PREFIX=id=>id.replace(/-[^-]*$/,"");
  const QN={};Q.forEach(q=>{if(q.era)QN[q.era]=(QN[q.era]||0)+1});
@@ -1402,14 +1408,21 @@ YS.checkFirst=async function(onWin){
    app.querySelectorAll(".lk-chs button").forEach(b=>b.onclick=()=>{ch=+b.dataset.c;render()});
    app.querySelectorAll(".lk-pass").forEach(b=>b.onclick=()=>card(b.dataset.id));
  }
+ /* play the questions of a Battle Pass you haven't hit yet (up to 25 a round) */
+ const missingOf=id=>Q.filter(q=>q.era===id&&(lk[q.id]||0)<2);
+ function playMissing(id){const g=SEAS.find(x=>x.id===id),m=missingOf(id);if(!m.length)return;
+   S={mode:"season",filter:{ch:g.ch,s:id},size:Math.min(25,m.length),title:(g.ch==="Fortnite OG"?"Fortnite OG":`${g.ch.replace("Chapter ","Ch ")} ${g.name}`)+" · Missing",
+      qs:shuffle(m).slice(0,25).map(q=>withOpts(q)),i:0,marks:[],again:()=>playMissing(id)};
+   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected","false"));scrollTo({top:0});question()}
  function card(id){const g=SEAS.find(x=>x.id===id),n=QN[id],t=tier(id),col=passCol(t,n)||["#9aa4b4","#6b7486"];let c=0,s=0;
    for(const k in lk){const q=QBYID[k];if(q&&q.era===id){if(lk[k]>=2)c++;else s++}}
    const o=document.createElement("div");o.className="lk-pop";
    o.innerHTML=`<div class="lk-card" role="dialog" aria-label="${esc(g.sub)}"><div class="top" style="--r1:${col[0]};--r2:${col[1]}"><div style="font-family:var(--cond);font-weight:700;letter-spacing:.6px;text-transform:uppercase">${esc(g.ch)} · ${esc(g.name)}</div><h3>${esc(g.sub)}</h3></div>
     <p style="font-size:20px;margin-top:14px">${t>=n?"MAX TIER":`Tier ${t} of ${n}`}</p><p>${c} hit${c===1?"":"s"} · ${s} miss${s===1?"":"es"} so far · ★ ${stars(id)} Battle Star${stars(id)===1?"":"s"}</p>
     <p style="font-weight:500;color:#5a6a85">Questions about this season turn up in the Daily Drop, Endless and Chapters &amp; Seasons.</p>
-    <button class="btn" type="button" style="margin:6px 0 16px">Close</button></div>`;
-   document.body.appendChild(o);const close=()=>o.remove();o.onclick=ev=>{if(ev.target===o)close()};o.querySelector(".btn").onclick=close}
+    ${missingOf(id).length?`<button class="btn lk-miss" type="button" style="margin:4px 0 0">Play what's missing (${missingOf(id).length>25?"25 of "+missingOf(id).length:missingOf(id).length})</button>`:"<p style=\"font-weight:700\">Every question here is a hit!</p>"}
+    <button class="btn ghost lk-close" type="button" style="margin:6px 0 16px">Close</button></div>`;
+   document.body.appendChild(o);const close=()=>o.remove();o.onclick=ev=>{if(ev.target===o)close()};o.querySelector(".lk-close").onclick=close;const pm=o.querySelector(".lk-miss");if(pm)pm.onclick=()=>{close();playMissing(id)}}
  const tab=document.createElement("button");tab.className="tab";tab.setAttribute("role","tab");tab.id="tab-locker";tab.dataset.v="locker";tab.textContent="Locker";
  const achT=document.getElementById("tab-ach");achT?achT.before(tab):document.querySelector(".tabs").appendChild(tab);
  tab.onclick=()=>{S=null;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===tab)));render();scrollTo({top:0})};
