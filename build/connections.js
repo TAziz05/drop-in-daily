@@ -26,7 +26,7 @@ SEASONS.push(
 ]}
 );
 (function(){const O=SEASONS.find(s=>s.id==="ORIGINS");O.qs.push(
- ["m","When did Midas first appear?","Chapter 2 Season 1",["Chapter 2 Season 2","Chapter 1 Season X","Chapter 2 Season 3"],"He became a boss at The Agency in Chapter 2 Season 2.",G+"Midas"],
+ ["m","When did Midas first appear as a character you could see?","Chapter 2 Season 2",["Chapter 2 Season 1","Chapter 1 Season X","Chapter 2 Season 3"],"He was the Level 100 Battle Pass reward and boss of The Agency, though he'd been pulling the strings from the shadows in Chapter 2 Season 1.",G+"Midas"],
  ["m","Where was Jules first found, as a SHADOW boss?","The Authority",["The Agency","The Shark","The Yacht"],"That was Chapter 2 Season 3.",G+"Jules"],
  ["h","When was The Last Reality first directly seen?","Chapter 2 Season 7",["Chapter 1 Season 5","Chapter 2 Season 4","Chapter 3 Season 3"],"It was indirectly referenced back in Season 5.",G+"The_Last_Reality"],
  ["h","When was The Last Reality first indirectly referenced?","Chapter 1 Season 5",["Chapter 1 Season 7","Chapter 2 Season 1","Chapter 2 Season 7"],"It showed up directly in Chapter 2 Season 7.",G+"The_Last_Reality"],
