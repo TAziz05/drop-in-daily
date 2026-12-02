@@ -11,7 +11,7 @@ SEASONS.push(
  ["m","Who founded and leads The Last Reality?","The Nothing",["Geno","The Cube Queen","The Herald"],"Its goal is to return everything to Nothing.",G+"The_Last_Reality"],
  ["m","Whose orders does The Order follow while she keeps her perimeter?","The Origin's",["The Foundation's","Geno's","The Visitor's"],"She waits for his instructions.",G+"The_Order"],
  ["m","Who was the Imagined Order's Head of Defense?","Zadie",["Doctor Slone","Gunnar","The Singularity"],"Geno led the Inner Circle.",G+"Imagined_Order"],
- ["m","Which two Inner Circle members defected from the Imagined Order?","The Singularity and Doctor Doom",["Zadie and Gunnar","Doctor Slone and Zadie","Gunnar and The Singularity"],"The IO ran on distrust and paranoia.",G+"Imagined_Order"],
+ ["m","Which Marvel villain did Geno recruit into the Imagined Order's Inner Circle?","Doctor Doom",["Thanos","Galactus","Mysterio"],"Doom later betrayed the IO.",G+"Gen%C5%8D"],
  ["m","Who did The Paradigm work with the Imagined Order to defeat?","The Devourer",["The Cube Queen","Galactus","The Storm King"],"Most of The Seven saw her as a traitor for it.",G+"The_Paradigm"],
  ["h","After the IO fell, which group did Geno join, becoming the Void Master?","The Last Reality",["The Seven","The Ice Kingdom","The Elites"],"He's listed as its current regent.",G+"The_Last_Reality"],
  ["h","Which Cube ruler is listed as a ruler of The Last Reality?","The Cube Queen",["Kevin the Cube","The Ageless","The Herald"],"Her status is unknown after her army disappeared.",G+"The_Last_Reality"],

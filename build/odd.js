@@ -101,5 +101,5 @@ SEASONS.push({id:"ODD",ch:"Loot & Lore",name:"Odd One Out",sub:"Spot the one tha
  ["h","Three of these were Chapter 7 bosses. Which one wasn't?","Nisha",["The Voidblade","Bigfoot","Wolfe"],"Nisha was a Chapter 5 boss.",G+"Bosses"],
  ["h","Three of these were Chapter 7 bosses. Which one wasn't?","Megalo Don",["Ice King","Gogo Yubari","The Voidblade"],"Megalo Don was a Chapter 5 boss.",G+"Bosses"],
  ["h","Three of these were Chapter 7 bosses. Which one wasn't?","Moe",["Ice King","Harley Quinn","Beach Brutus"],"Moe was a Chapter 6 boss.",G+"Bosses"],
- ["h","Three of these were Chapter 7 bosses. Which one wasn't?","Oscar",["Human Bill","Ice King","Dr. Eggman"],"Oscar was a Chapter 5 boss.",G+"Bosses"]
+ ["h","Three of these were Chapter 7 bosses. Which one wasn't?","Peter Griffin",["Human Bill","Ice King","Dr. Eggman"],"Peter Griffin was a Chapter 5 boss.",G+"Bosses"]
 ]});

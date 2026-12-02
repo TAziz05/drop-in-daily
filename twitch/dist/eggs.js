@@ -106,8 +106,8 @@ function spawnCrate(){
     setTimeout(()=>{c.remove();schedule()},320);
     toast("Supply drop!","Loot fact: "+fact(),"#59a8ff",10000);secret("crate");setTimeout(()=>window.__locker&&window.__locker.collect(window.__lastFact),1200)};
 }
-function schedule(ms){setTimeout(spawnCrate,ms||90000+Math.random()*60000)}
-schedule(25000);
+function schedule(ms){setTimeout(spawnCrate,ms||180000+Math.random()*120000)}
+schedule(45000);
 
 // No supply drops during a game: a falling crate is cleared away when a question starts.
 const _qe=question;question=function(){_qe.apply(this,arguments);hideCrate()};
@@ -378,7 +378,7 @@ YS.checkFirst=async function(onWin){
    Daily set, which also earns a Battle Star). Fill a season's pass to reach MAX TIER.
    Topic questions (weapons, bosses, Sprites, fishing and so on) fill 8 Locker slots that upgrade in rarity as you go. */
 {const LKEY="dropin:locker",SEAS=DATA.seasons||[];
- const CHAPTERS=[...new Set(SEAS.map(g=>g.ch).filter(c=>/^Chapter \d+$/.test(c)))].sort((a,b)=>parseInt(a.slice(8))-parseInt(b.slice(8))).concat(SEAS.some(g=>g.ch==="Fortnite OG")?["Fortnite OG"]:[]);
+ const CHAPTERS=[...new Set(SEAS.map(g=>g.ch).filter(c=>/^Chapter \d+$/.test(c)))].sort((a,b)=>parseInt(a.slice(8))-parseInt(b.slice(8))).concat(SEAS.some(g=>g.ch==="Infinite")?["Infinite"]:[]).concat(SEAS.some(g=>g.ch==="Fortnite OG")?["Fortnite OG"]:[]);
  const PASS=SEAS.filter(g=>CHAPTERS.includes(g.ch));
  const PREFIX=id=>id.replace(/-[^-]*$/,"");
  const QN={};Q.forEach(q=>{if(q.era)QN[q.era]=(QN[q.era]||0)+1});

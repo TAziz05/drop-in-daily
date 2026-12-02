@@ -143,7 +143,7 @@ SEASONS.push(
  ["m","Which glider subtype is usually earned by getting a Victory Royale?","Umbrella",["Hang Glider","Rideable","Windsurf"],"Umbrellas are a type of glider."],
  ["m","What do Wraps change the look of?","Weapons and vehicles",["Outfits","Your Battle Bus","The map"],"Their in-game description is 'Show your style.'",G+"Wraps"],
  ["m","Which cosmetic type are Kicks?","Footwear",["Hats","Car tires","Back blings"],"They only show on compatible outfits.",G+"Kicks"],
- ["m","Which of these is a Kicks brand in Fortnite?","Crocs",["Reebok","Skechers","Puma"],"Nike, Air Jordan, adidas and Vans are others.",G+"Kicks"],
+ ["m","Which of these is a Kicks brand in Fortnite, as of December 2026?","Crocs",["Reebok","Skechers","Converse"],"Nike, Air Jordan, adidas, Vans and PUMA are others.",G+"Kicks"],
  ["m","What are Pets a sub-category of?","Back Blings",["Emotes","Sidekicks","Toys"],"Bonesy, Camo and Scales were the first ones.",G+"Pets"],
  ["m","Which cosmetic type do you see during free fall?","Contrails",["Auras","Wraps","Sprays"],"Their description: 'Look stylish while in free fall.'",G+"Contrails"],
  ["h","When were Sidekicks introduced?","Chapter 6 Mini Season 2",["Chapter 5 Season 1","Chapter 6 Season 1","Chapter 7 Season 1"],"They work in nearly every mode, including LEGO and Festival.",G+"Sidekicks"],

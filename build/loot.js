@@ -208,7 +208,7 @@ SEASONS.push(
 ]},
 {id:"PATCH",ch:"Loot & Lore",name:"Patch Notes",sub:"Updates and version numbers",page:"Patch_Notes",qs:[
  ["m","What does \"CU\" stand for in update names like v27.11 CU?","Content Update",["Critical Update","Creative Update","Client Upgrade"],"Hotfixes are labeled separately."],
- ["h","What does an update number ending in .00, like v28.00, mark?","The first major update of a season",["A hotfix","A test build","The end of a chapter"],"Later major updates end in .10, .20 and so on."],
+ ["h","What does an update number ending in .00, like v28.00, usually mark?","The start of a new season",["A hotfix","A test build","The end of a chapter"],"Each season launches on a .00 update; later updates in the season end in .10, .20 and so on."],
  ["h","Which update started Chapter 6 Season 1?","v33.00",["v32.00","v34.00","v28.00"],"It came out December 1, 2024."],
  ["x","In an update like v21.30, what does the 21 stand for?","The season number, counted from Season 1",["The year","The chapter","The week of the season"],"v21.30 was the third major update of Chapter 3 Season 3."],
  ["x","Which update numbers are never released?","Test builds ending in 5, 6 or 9",["Any ending in .00","Odd-numbered seasons","Builds ending in 1"],"The second decimal is usually 0, or 1 for small patches."],

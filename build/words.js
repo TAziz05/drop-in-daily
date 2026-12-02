@@ -46,7 +46,7 @@ SEASONS.push(
  ["x","Mark Rein's word for which season was \"Cycle\"?","Chapter 4 Season 1",["Chapter 4 Season 2","Chapter 3 Season 3","Chapter 3 Season 1"],"Chapter 4 Season 2's word was Neon.",MR],
 ]},
 {id:"WSTATS",ch:"Loot & Lore",name:"Weapon Stats",sub:"Numbers from the Fortnitemares 2026 loot pool",url:"https://fortnite.gg/weapons",qs:[
- ["e","In October 2026's Battle Royale loot pool, which weapon had the highest DPS at 374.4?","Mega Buster",["Enhanced Assault Rifle","Marker Bonerattler SMG","Pumpkin Launcher"],"It's a Rare explosive with a 75-shot magazine.","https://fortnite.gg/weapons"],
+ ["e","Which game series does the Mega Buster arm cannon come from?","Mega Man",["Street Fighter","Sonic the Hedgehog","Metroid"],"It arrived with Chapter 7 Season 4's Gaming Legends crossover.","https://fortnite.gg/weapons"],
  ["e","Which Trick or Treat launcher was in October 2026's loot pool at Legendary rarity?","Pumpkin Launcher",["Easy Ride Pumpkin Launcher","Candy Corn Cannon","Mega Buster"],"It deals 137 damage per shot.","https://fortnite.gg/weapons"],
  ["e","Whose Mythic pistol, Masterpiece, held just 1 shot in early October 2026, before it was vaulted?","Midas'",["Jules'","Oscar's","Kit's"],"It hits for 125 damage.","https://fortnite.gg/weapons"],
  ["m","What was the Mega Buster's magazine size after the October 2026 buff?","75",["50","60","100"],"It went from 50 to 75.","https://fortnite.gg/weapons/changes"],

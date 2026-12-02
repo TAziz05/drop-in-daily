@@ -63,7 +63,6 @@ medium:[
  {q:"When did Creative mode launch?",a:"December 2018",w:["September 2017","June 2018","March 2019"],e:"Creative arrived December 6, 2018, alongside Season 7.",s:W+"Fortnite"},
  {q:"When did Ranked mode arrive?",a:"May 2023",w:["May 2019","December 2021","June 2024"],e:"Ranked came to builds and Zero Build in May 2023.",s:W+"Fortnite_Battle_Royale"},
  {q:"In what month were Fortnite removed from the App Store and Google Play?",a:"August 2020",w:["April 2019","March 2021","January 2022"],e:"Apple and Google pulled it on August 13, 2020 after Epic added direct payments.",s:W+"Fortnite"},
- {q:"Which soccer star did a Fortnite emote after scoring in the 2018 World Cup final?",a:"Antoine Griezmann",w:["Kylian Mbappé","Luka Modrić","Paul Pogba"],e:"Griezmann celebrated his penalty with a Fortnite dance.",s:W+"Fortnite_Battle_Royale"},
  {q:"Which Fresh Prince of Bel-Air actor sued Epic over a dance emote?",a:"Alfonso Ribeiro",w:["Will Smith","Tatyana Ali","Karyn Parsons"],e:"Several dance lawsuits were dropped after a 2019 Supreme Court ruling on copyright registration.",s:W+"Fortnite_Battle_Royale"},
  {q:"Who won the E3 2018 Pro-Am with Ninja?",a:"Marshmello",w:["Drake","Travis Scott","Joe Jonas"],e:"Fifty celebrities were paired with top streamers for charity.",s:W+"Fortnite_Battle_Royale"},
  {q:"Whose voice was recreated with AI for Darth Vader in 2025?",a:"James Earl Jones",w:["Hayden Christensen","Mark Hamill","David Prowse"],e:"The union SAG-AFTRA filed a complaint over the licensing.",s:W+"Fortnite_Battle_Royale"},
@@ -71,6 +70,7 @@ medium:[
  {q:"Which Fortnite chapter takes place on the island Oninoshima?",a:"Chapter 6",w:["Chapter 4","Chapter 5","Chapter 7"],e:"New Year 2025 disco balls appeared at Oninoshima.",s:G+"Live_Events"},
 ],
 hard:[
+ {q:"Which soccer star did a Fortnite emote after scoring in the 2018 World Cup final?",a:"Antoine Griezmann",w:["Kylian Mbappé","Luka Modrić","Paul Pogba"],e:"Griezmann celebrated his penalty with a Fortnite dance.",s:W+"Fortnite_Battle_Royale"},
  {q:"Which duo won the 2019 World Cup duos final?",a:"Nyhrox and Aqua",w:["Rojo and Wolfiez","Saf and Zayt","Mongraal and Mitr0"],e:"Nyhrox and Aqua split the $3 million duos prize with 51 points.",s:W+"Fortnite_World_Cup"},
  {q:"How many points did Bugha score in the 2019 solo World Cup final?",a:"59",w:["33","45","51"],e:"Bugha's 59 was 26 points clear of second-place psalm (33).",s:W+"Fortnite_World_Cup"},
  {q:"What was the codename for The End (Chapter 1's finale) in the game files?",a:"NightNight",w:["Blackout","Singularity","Zero Hour"],e:"The files called it NightNight.",s:G+"The_End_(Chapter_1)"},
