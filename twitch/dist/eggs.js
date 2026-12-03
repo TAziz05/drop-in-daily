@@ -10,7 +10,7 @@ function makeAch(C){
     return {days:list.length,mains:list.filter(d=>d.main).length,
       perfectMain:list.some(d=>perfect(d.main))?1:0,fullDay:list.some(d=>SETS.every(k=>d[k]))?1:0,perfectDay:list.some(d=>SETS.every(k=>perfect(d[k])))?1:0,
       topRight:sets.reduce((a,v)=>a+(v.ids||[]).filter((id,i)=>v.marks[i]&&QBYID[id]&&QBYID[id].t==="x").length,0),
-      best:eStats().best,secrets:found.size,...(store.get("dropin:collsum")||{}),streak:(()=>{const ds=Object.keys(days).filter(d=>days[d].main).sort();let b=0,r=0;ds.forEach((d,i)=>{r=i&&Math.round((Date.parse(d)-Date.parse(ds[i-1]))/864e5)===1?r+1:1;b=Math.max(b,r)});return b})()}}
+      best:eStats().best,secrets:found.size,...(store.get("dropin:collsum")||{}),...(store.get("dropin:climb")||{}),streak:(()=>{const ds=Object.keys(days).filter(d=>days[d].main).sort();let b=0,r=0;ds.forEach((d,i)=>{r=i&&Math.round((Date.parse(d)-Date.parse(ds[i-1]))/864e5)===1?r+1:1;b=Math.max(b,r)});return b})()}}
   const prog=(m,st)=>{const [c,g]=m[3](st);return [Math.min(c,g),g]};
   const earned=st=>C.miles.filter(m=>{const [c,g]=prog(m,st);return c>=g}).map(m=>m[0]);
   // Read saved state (again after the Discord Activity merges in progress from other devices).
@@ -87,6 +87,10 @@ const ACH=makeAch({pfx:"dropin",dayRe:/^dropin3:(\d{4}-\d{2}-\d{2}):(main|e|m|h|
    ["chapter","Chapter Complete","Max every Battle Pass in one chapter",s=>[s.chapterDone||0,1]],
    ["locker","Fully Stocked","Get all 8 Locker slots to Legendary",s=>[s.legendary||0,8]],
    ["allpass","#1 Victory Royale","Max out every Battle Pass",s=>[s.maxed||0,s.passes||44]],
+   ["sr1","Storm Runner","Win a Storm Runners run",s=>[s.clWins||0,1]],
+   ["sr5","Storm Chaser","Win 5 Storm Runners runs",s=>[s.clWins||0,5]],
+   ["srflaw","Not a Scratch","Win a Storm Runners run without a single miss",s=>[s.clFlawless||0,1]],
+   ["srnomed","No Meds","Win a Storm Runners run without picking up any loot",s=>[s.clNoItems||0,1]],
    ["hunter","Secret Hunter","Find every secret",s=>[s.secrets,EGGS.length]]]});
 window.gameAch=ACH;
 const secret=id=>ACH.secret(id);

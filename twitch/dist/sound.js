@@ -2,7 +2,7 @@
    Off by default; the speaker button in the corner turns effects and music on, and the choice is saved on this device. ===== */
 (function(){
 "use strict";
-const G={"pfx": "dropin", "font": "\"Barlow\",system-ui,sans-serif", "bg": "#0b3f8f", "fg": "#fff", "edge": "#062a66", "accent": "#ffd53d", "skipTap": ".egg-crate,.fn-jump", "songs": {"lobby": "fnMenu", "match": "fn", "og": "fnOGm", "endless": "fnOG"}, "musicBase": "music/", "music": {}};
+const G={"pfx": "dropin", "font": "\"Barlow\",system-ui,sans-serif", "bg": "#0b3f8f", "fg": "#fff", "edge": "#062a66", "accent": "#ffd53d", "skipTap": ".egg-crate,.fn-jump", "songs": {"lobby": "fnMenu", "match": "fn", "og": "fnOGm", "endless": "fnOG", "climb0": "fnStorm0", "climb1": "fnStorm1", "climb2": "fnStorm2", "climb3": "fnStorm3", "climb4": "fnStorm4", "climbC1": "fnStormC1", "climbC2": "fnStormC2", "climbC3": "fnStormC3", "climbC4": "fnStormC4"}, "musicBase": "music/", "music": {}};
 const noop=()=>{};
 const SND={play:noop,music:noop,on:()=>false};window.SND=SND;
 const AC=typeof window!=="undefined"&&(window.AudioContext||window.webkitAudioContext);
@@ -168,7 +168,48 @@ D.maxTier=()=>{[[60,0],[64,.12],[67,.24],[72,.36]].forEach(([n,t])=>{tone({t,n,t
 D.busHorn=()=>{[0,.26].forEach(t=>[349,440].forEach(f=>[-8,8].forEach(dt=>tone({t,f,type:"sawtooth",dur:.2,vol:.06,cut:1300,detune:dt,bus:verb()}))));noise({t:.1,dur:1.4,vol:.05,type:"bandpass",freq:500,sweep:900,q:.7})};
 
 /* ---- music: a small step sequencer that plans a little ahead, and skips late notes rather than cramming them in ---- */
+
+
+
+
+
+
+/* climb songs start */
+/* harder-mode music: one song builder, five intensity levels (0 = the mode screen, 4 = the final stage). All made live by code. */
+function climbSong(o){return {bpm:o.bpm,steps:64,play(i,t){
+ const bar=Math.floor(i/16),s=i%16,c=o.ch[bar],L=o.lvl,r=c[0],sq=o.sq,B=musBus;
+ if(o.calm){if(s===0)c.forEach((n,k)=>tone({t:t+k*.03,n,type:"triangle",dur:3.2,vol:.03,att:.5,bus:B}));
+  if(s===0||s===8)tone({t,n:r-12,type:"sine",dur:1.4,vol:.06,att:.05,bus:B});
+  if(s%4===2)tone({t,n:c[(s/4|0)%3]+12,type:"sine",dur:.5,vol:.02,att:.02,bus:B});
+  const m=o.lead[bar];if(m)m.forEach(([q,n,d])=>{if(q===s)tone({t,n:n-12,type:sq?"triangle":"sine",dur:(d||1)*.3+.25,vol:.045,att:.04,bus:B})});
+  if(s===0&&bar%2===0)noise({t,dur:2.2,vol:.012,type:"bandpass",freq:900,q:.4,bus:B});return}
+ const kick=L===0?(s===0||s===10):L===1?(s%8===0||s===10):(s%4===0||(L>=3&&s===14)||(L>=4&&s===7));
+ if(kick)tone({t,f:sq?140:165,slide:42,type:"sine",dur:.22,vol:sq?.42:.55,bus:B});
+ if(L>=1&&(s===4||s===12))noise({t,dur:.14,vol:sq?.1:.15,type:"bandpass",freq:sq?2400:1500,q:.8,bus:B});
+ if(L>=3&&(s===15||s===7&&L>=4))noise({t,dur:.05,vol:.05,type:"bandpass",freq:1900,q:.8,bus:B});
+ if(L>=3&&bar===3&&s>=12)noise({t,dur:.07,vol:.04+.015*(s-12),type:"bandpass",freq:1600,q:.8,bus:B});
+ if(L===0?s%4===2:L===1?s%2===0:true)noise({t,dur:.025,vol:(s%4===2?.045:.022)*(L?1:.7),freq:sq?7000:9000,bus:B});
+ if(s===0)c.forEach((n,k)=>tone({t:t+k*.012,n,type:sq?"triangle":"sawtooth",dur:L?1.7:2.8,vol:sq?.032:.02,cut:sq?undefined:(1000+L*300),att:L?.08:.3,bus:B}));
+ const bp=L===0?(s===0||s===8):L===1?(s%4===0||s===6||s===14):L===2?(s%2===0):true;
+ if(bp)tone({t,n:r-12+(L>=2&&s%4===2?12:0),type:sq?"square":"sawtooth",dur:L>=3?.09:L?.18:.6,vol:sq?.045:.07,cut:sq?1000:520,bus:B});
+ if(L>=2){const a=[0,1,2,1,2,0,1,2][s%8];tone({t,n:c[a]+(L>=4?24:12),type:"square",dur:.07,vol:sq?.022:.02,cut:3200,bus:B})}
+ const m=o.lead[bar];
+ if(L>=1&&m)m.forEach(([q,n,d])=>{if(q===s){if(sq)tone({t,n,type:"square",dur:(d||1)*.11,vol:.045,cut:4200,bus:B});else brass({t,n,dur:(d||1)*.12,vol:.045,bus:B})}});
+ if(L===0&&m&&bar%2===1)m.forEach(([q,n])=>{if(q===s)tone({t,n,type:sq?"triangle":"sine",dur:.55,vol:.04,bus:B})});
+ if(o.storm&&s===0&&bar%2===0)noise({t,dur:1.8,vol:.045,type:"bandpass",freq:380,q:.5,bus:B});
+ if(L>=4&&bar===3&&(s===0||s===3||s===6))(sq?tone({t,n:c[2]+12,type:"square",dur:.14,vol:.05,bus:B}):brass({t,n:c[2]+12,dur:.15,vol:.05,bus:B}));
+}}}
+/* climb songs end */
 const SONGS={
+ fnStorm0:climbSong({bpm:108,lvl:0,ch:[[52,55,59],[48,52,55],[50,54,57],[47,50,54]],lead:[null,[[0,71],[4,74],[8,76],[12,74]],null,[[0,71],[6,69],[10,67]]]}),
+ fnStorm1:climbSong({bpm:122,lvl:1,ch:[[57,60,64],[53,57,60],[55,59,62],[52,55,59]],lead:[[[0,69],[3,72],[6,76],[10,74]],[[0,72],[4,69],[8,65,2]],[[0,71],[3,74],[6,79],[10,76]],[[0,76],[4,74],[8,71,3]]]}),
+ fnStorm2:climbSong({bpm:132,lvl:2,ch:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]],lead:[[[0,74],[2,77],[4,81],[8,79],[11,77]],[[0,74],[4,70],[8,72,2]],[[0,76],[2,79],[4,84],[8,81]],[[0,79],[3,76],[6,72],[8,74,3]]]}),
+ fnStorm3:climbSong({bpm:144,lvl:3,storm:true,ch:[[48,51,55],[44,48,51],[46,50,53],[43,47,50]],lead:[[[0,72],[2,75],[4,79],[7,77],[10,75]],[[0,72],[3,68],[6,72],[8,75,2]],[[0,74],[2,77],[4,82],[8,79]],[[0,79],[2,74],[4,71],[8,67,3]]]}),
+ fnStorm4:climbSong({bpm:156,lvl:4,storm:true,ch:[[54,57,61],[50,54,57],[52,56,59],[49,53,56]],lead:[[[0,78],[2,81],[4,85],[6,83],[8,81],[11,78]],[[0,81],[2,78],[4,74],[8,78,2]],[[0,80],[2,83],[4,88],[8,85]],[[0,85],[2,80],[4,77],[6,73],[8,77,2]]]}),
+ fnStormC1:climbSong({bpm:76,lvl:0,calm:true,ch:[[57,60,64],[53,57,60],[55,59,62],[52,55,59]],lead:[[[0,69],[3,72],[6,76],[10,74]],[[0,72],[4,69],[8,65,2]],[[0,71],[3,74],[6,79],[10,76]],[[0,76],[4,74],[8,71,3]]]}),
+ fnStormC2:climbSong({bpm:82,lvl:0,calm:true,ch:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]],lead:[[[0,74],[2,77],[4,81],[8,79],[11,77]],[[0,74],[4,70],[8,72,2]],[[0,76],[2,79],[4,84],[8,81]],[[0,79],[3,76],[6,72],[8,74,3]]]}),
+ fnStormC3:climbSong({bpm:89,lvl:0,calm:true,storm:true,ch:[[48,51,55],[44,48,51],[46,50,53],[43,47,50]],lead:[[[0,72],[2,75],[4,79],[7,77],[10,75]],[[0,72],[3,68],[6,72],[8,75,2]],[[0,74],[2,77],[4,82],[8,79]],[[0,79],[2,74],[4,71],[8,67,3]]]}),
+ fnStormC4:climbSong({bpm:97,lvl:0,calm:true,storm:true,ch:[[54,57,61],[50,54,57],[52,56,59],[49,53,56]],lead:[[[0,78],[2,81],[4,85],[6,83],[8,81],[11,78]],[[0,81],[2,78],[4,74],[8,78,2]],[[0,80],[2,83],[4,88],[8,85]],[[0,85],[2,80],[4,77],[6,73],[8,77,2]]]}),
  fnMenu:{bpm:96,steps:64,play(i,t){ // chill lobby: Fmaj7 Em7 Dm7 Cmaj7, warm keys, laid-back beat
    const bar=Math.floor(i/16),s=i%16;const ch=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][bar],r=ch[0];
    if(s===0||s===7)ch.forEach((n,k)=>{tone({t,n:n+12,type:"sine",dur:s?.9:1.4,vol:.045,att:.01,bus:musBus});tone({t,n:n+24,type:"triangle",dur:.25,vol:.012,bus:musBus})});
@@ -346,8 +387,174 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
  const modeOf=()=>!S?"?":S.mode==="daily"&&S.t?"daily-"+S.t:S.mode==="season"&&S.title?"topic:"+S.title:S.mode||"?";
  const fa=answer;answer=function(btn){const q=S&&S.qs&&S.qs[S.i],m=modeOf(),ok=!!q&&btn&&btn.dataset.o===q.a;const r=fa.apply(this,arguments);if(q)log(m,q,ok);return r};
  const fe=endlessAnswer;endlessAnswer=function(btn){const q=S&&S.cur,ok=!!q&&btn&&btn.dataset.o===q.a;const r=fe.apply(this,arguments);if(q)log("endless",q,ok);return r};
- const wrap=(o,mode)=>{const w=window[o];if(w&&w.collect&&!w.collect.__l){const f=w.collect;w.collect=function(q){log(mode,q,true);return f.apply(this,arguments)};w.collect.__l=1}};
- wrap("__locker","crate");wrap("__dex","grass");
+ const wrap=(o,mode)=>{const w=window[o];if(w&&w.collect&&!w.collect.__l){const f=w.collect;w.collect=function(q){if(!window.__nolog)log(mode,q,true);return f.apply(this,arguments)};w.collect.__l=1}};
+ wrap("__locker","crate");wrap("__dex","grass");window.__alog=log;
+})();
+/* Harder-and-harder mode: stages that climb in difficulty, with a health bar that wrong answers chip away at.
+   Daily runs use a seed from the date, so everyone gets the same questions and loot that day. */
+(()=>{if(typeof Q==="undefined"||typeof withOpts!=="function"||!document.querySelector(".tabs"))return;
+ const C={pfx:"dropin",name:"Storm Runners",winWord:"Victory Royale",maxHp:100,maxSh:100,startSh:0,reviveHp:50,
+ blurb:"A try-hard run: seven stages, about thirty questions, and every stage hits harder than the last. You land with 100 health and no shield. Wrong answers do damage, and if your health runs out you're eliminated.",
+ rules:["Misses do <b>20</b> damage on Uncommon, <b>30</b> Rare, <b>40</b> Legendary and <b>50</b> Mythic, and damage grows every stage (up to double in the Endgame). Shield takes the hit first.","Get <b>3 right in a row</b> to heal 10, and once you're at full health it goes to your shield. In the storm stages there's no time to heal.","The last three stages have a <b>storm clock</b>. Run out of time and it counts as a miss.","After each stage, you can grab one of two loot items. Bandages only heal up to 75 and Small Shields only fill up to 50. Very rarely you'll find a <b>Reboot Card</b>: hold it and it brings you back once with 50 health.","Even at full health and shield, a bad Storm Circle or Endgame can still knock you out.","The further you get, the more XP each answer is worth."],
+ stages:[{name:"The Drop",sub:"Land and loot up",n:3,tiers:["e"],mult:1,intro:"Thank the bus driver and jump. Three easy ones to get you on the ground."},
+  {name:"Early Game",sub:"First fights",n:4,tiers:["e","m"],mult:1,intro:"You've got your first loot. Time for your first fights."},
+  {name:"First Circle",sub:"The storm starts moving",n:4,tiers:["m"],mult:1.15,intro:"The first circle is closing. All Rare questions from here."},
+  {name:"Mid Game",sub:"Rotate to the zone",n:5,tiers:["m","h"],mult:1.3,intro:"Rotate and keep your head down. Legendary questions start showing up."},
+  {name:"Storm Circles",sub:"The circle closes in",n:5,tiers:["h"],mult:1.5,timer:20,noStreak:true,intro:"The circle is shrinking fast. Every question is Legendary and hits for 60."},
+  {name:"Moving Zones",sub:"Nowhere is safe",n:5,tiers:["h","x"],mult:1.7,timer:17,noStreak:true,intro:"The zone won't sit still. Legendary and Mythic questions, and they hit hard."},
+  {name:"Endgame",sub:"The last few squads",n:5,tiers:["x"],mult:2,timer:15,noStreak:true,intro:"All Mythic, double damage, 15 seconds each. Win this and it's yours."}],
+ dmg:{e:20,m:30,h:40,x:50},streakHeal:{hp:10,over:true},
+ streakText:g=>`3 in a row: +${g} heal`,hurtText:d=>`−${d}`,timeoutText:"The storm got you.",reviveText:"Rebooted! You're back in with 50 health.",
+ timerText:t=>`Storm clock: ${t} seconds per question. Running out counts as a miss.`,noStreakText:"No more streak heals from here: there's no time to heal in the storm.",
+ alive:n=>`${n} left`,
+ loot:[{name:"Bandages",desc:"+15 health, up to 75",hp:15,hpCap:75,w:6,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 16.5h7.5a1.5 1.5 0 0 1 0 3H12" fill="#f4ede0" stroke="#5b4a35" stroke-width=".9" stroke-linejoin="round"/><circle cx="10" cy="12" r="7" fill="#f7f1e6" stroke="#5b4a35" stroke-width=".9"/><circle cx="10" cy="12" r="4.4" fill="none" stroke="#d9cdb6" stroke-width="1"/><circle cx="10" cy="12" r="2" fill="#bba98a" stroke="#5b4a35" stroke-width=".8"/><path d="M15.5 17.2v1.6M18 17.2v1.6" stroke="#d9cdb6" stroke-width=".8"/></svg>`},
+  {name:"Med Kit",desc:"Full health",full:true,w:2,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V6" fill="none" stroke="#2a3245" stroke-width="1.4"/><rect x="2.5" y="6" width="19" height="14.5" rx="2.6" fill="#f3f5f8" stroke="#2a3245" stroke-width=".9"/><rect x="2.5" y="6" width="19" height="3" rx="1.2" fill="#d8dde6"/><path d="M10.3 10.5h3.4v2.6h2.6v3.4h-2.6v2.6h-3.4v-2.6H7.7v-3.4h2.6z" fill="#e5383b"/></svg>`},
+  {name:"Small Shield Potion",desc:"+25 shield, up to 50",sh:25,shCap:50,w:6,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="clSs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0ff"/><stop offset="1" stop-color="#1d6fe0"/></linearGradient></defs><path d="M9.4 2.6h5.2l-.3 3.6H9.7z" fill="#cdb38e" stroke="#4a3a28" stroke-width=".8" stroke-linejoin="round"/><rect x="9" y="6" width="6" height="1.4" rx=".5" fill="#d9e1ea" stroke="#3a4a63" stroke-width=".8"/><path d="M9.2 7.4h5.6v1.2c1.9.7 2.8 2 2.8 3.8v6.2a3 3 0 0 1-3 3h-5.2a3 3 0 0 1-3-3v-6.2c0-1.8.9-3.1 2.8-3.8z" fill="#eef6fb" fill-opacity=".85" stroke="#3a4a63" stroke-width=".8"/><path d="M6.6 13.4c1.8-.6 3.6.4 5.4 0s3.8-.6 5.4 0v5.2a3 3 0 0 1-3 3H9.6a3 3 0 0 1-3-3z" fill="url(#clSs)"/><circle cx="9.4" cy="16" r=".7" fill="#dff6ff"/><circle cx="13.6" cy="17.6" r=".6" fill="#dff6ff"/><circle cx="11.4" cy="19.4" r=".55" fill="#dff6ff"/><circle cx="15" cy="15.2" r=".45" fill="#dff6ff"/><path d="M8 10.6v6" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".85"/></svg>`},
+  {name:"Shield Potion",desc:"+50 shield",sh:50,w:3,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.4" y="1.4" width="9.2" height="3.4" rx="1" fill="#c8955a" stroke="#123068" stroke-width=".9"/><rect x="6.4" y="4.4" width="11.2" height="2.6" rx="1.1" fill="#dfe8f5" stroke="#123068" stroke-width=".9"/><path d="M7.6 7h8.8c3.6 1.5 5.6 4.3 5.6 7.6 0 4.6-4 7.6-10 7.6S2 19.2 2 14.6C2 11.3 4 8.5 7.6 7z" fill="#3a8dff" stroke="#123068" stroke-width=".9"/><path d="M12 10.4l3.6 1.4v2.9c0 2.2-1.6 3.6-3.6 4.3-2-.7-3.6-2.1-3.6-4.3v-2.9z" fill="#bfe0ff"/><path d="M4.6 12.4c.6-1.6 1.6-2.6 2.8-3.2" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/></svg>`},
+  {name:"Slurp Juice",desc:"+30 health, extra goes to shield",hp:30,over:true,w:3,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="clSl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb6ff"/><stop offset="1" stop-color="#3fe0a8"/></linearGradient></defs><rect x="7" y="2.4" width="10" height="3.4" rx="1" fill="#3a9be8" stroke="#123c6b" stroke-width=".8"/><path d="M7.4 3.6h9.2M7.4 4.7h9.2" stroke="#9fd6ff" stroke-width=".5"/><path d="M7.6 5.8h8.8v1.4l1.4 1.6v10.4a2.8 2.8 0 0 1-2.8 2.8H9a2.8 2.8 0 0 1-2.8-2.8V8.8l1.4-1.6z" fill="#f2f5fb" fill-opacity=".85" stroke="#4a3f7a" stroke-width=".8" stroke-linejoin="round"/><path d="M6.6 11.2c2.2-.8 4.6.6 6.8-.2s2.8-.6 3.8-.2v8.4a2.4 2.4 0 0 1-2.4 2.4H9a2.4 2.4 0 0 1-2.4-2.4z" fill="url(#clSl)"/><path d="M9.4 17.6c-.6-1.6.8-3 2.2-2.4 1.2.5.8 2.2-.4 2" fill="none" stroke="#d6f5ff" stroke-width=".9" stroke-linecap="round"/><path d="M12.6 14.4c.8-.6 2-.4 2.2.6" fill="none" stroke="#d6f5ff" stroke-width=".8" stroke-linecap="round"/><circle cx="14.6" cy="18.4" r=".6" fill="#e6fff6"/><circle cx="8.6" cy="13.6" r=".5" fill="#e6fff6"/><circle cx="15.4" cy="13" r=".45" fill="#e6fff6"/><path d="M8 8.6v2" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".9"/></svg>`},
+  {name:"Chug Jug",desc:"Full health and shield",full:true,fullSh:true,w:1,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="clCj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe2ff"/><stop offset="1" stop-color="#46e6a6"/></linearGradient><linearGradient id="clCm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d97a8"/><stop offset=".35" stop-color="#d5dbe4"/><stop offset="1" stop-color="#97a1b2"/></linearGradient><linearGradient id="clCb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f56c4"/><stop offset=".4" stop-color="#3f86f0"/><stop offset="1" stop-color="#2160cc"/></linearGradient></defs><path d="M6 6.6C4.9 9 4.5 11 4.5 13s.4 4 1.5 6.4h12c1.1-2.4 1.5-4.4 1.5-6.4s-.4-4-1.5-6.4z" fill="url(#clCj)" stroke="#34405a" stroke-width=".6"/><path d="M7 8.6c-.6 1.4-.8 2.6-.8 3.6M7 15c-.4.9-.5 1.7-.5 2.4" stroke="#eafeff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".9"/><path d="M10.9 6.8h2.2v12.4h-2.2z" fill="url(#clCm)" stroke="#5a6478" stroke-width=".4"/><path d="M5.7 6.4h12.6l.5 1.6H5.2z" fill="url(#clCm)" stroke="#5a6478" stroke-width=".5"/><path d="M4.6 11.9h14.8v2.2H4.6z" fill="url(#clCm)" stroke="#5a6478" stroke-width=".5"/><path d="M5.2 18h13.6l-.5 1.6H5.7z" fill="url(#clCm)" stroke="#5a6478" stroke-width=".5"/><path d="M5.8 19.6h12.4v.9c0 .7-2.8 1.3-6.2 1.3s-6.2-.6-6.2-1.3z" fill="url(#clCb)" stroke="#173a7a" stroke-width=".5"/><path d="M5.8 4.4h12.4v2c0 .7-2.8 1.2-6.2 1.2s-6.2-.5-6.2-1.2z" fill="url(#clCb)" stroke="#173a7a" stroke-width=".5"/><ellipse cx="12" cy="4.4" rx="6.2" ry="1.4" fill="#5c9cf6" stroke="#173a7a" stroke-width=".5"/><ellipse cx="12" cy="4.4" rx="4.6" ry=".9" fill="none" stroke="#2c6ad8" stroke-width=".5"/><ellipse cx="12" cy="4.2" rx="1" ry=".45" fill="#c9d1dd" stroke="#5a6478" stroke-width=".4"/></svg>`},
+  {name:"Reboot Card",desc:"Rare! Hold it: brings you back once with 50 health",hold:true,w:1,icon:`<svg class="cl-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#2d6bff" stroke="#10255a" stroke-width=".9"/><rect x="6.6" y="4" width="10.8" height="1.4" rx=".6" fill="#ffd34d"/><circle cx="12" cy="10.6" r="3.2" fill="#fff"/><path d="M6.8 19.8c.8-3.6 2.8-5.4 5.2-5.4s4.4 1.8 5.2 5.4z" fill="#fff"/></svg>`}],
+ lootText:"Pick up one (or skip it):",centerText:"",
+ music:{lobby:"climb0",stage:["climb1","climb1","climb2","climb2","climb3","climb3","climb4"],calm:["climbC1","climbC1","climbC2","climbC2","climbC3","climbC3","climbC4"]},
+ sndStage:"busHorn",sndHeal:"crate",sndHurt:"stormPoke",sndWin:"maxTier",sndLose:"topple",
+ collect:q=>{window.__locker&&__locker.collect(q)},
+ winBtn:"Claim the Victory Royale",shareTitle:"Drop-In Daily · Storm Runners",winShare:"#1 Victory Royale 👑",loseShare:(w,n)=>`Eliminated in ${w} · placed #${n}`,
+ winHTML:`<svg class="cl-crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M6 38 2 10l16 12L32 2l14 20 16-12-4 28z" fill="#ffd34d" stroke="#7a5200" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="6" rx="2" fill="#f2b705" stroke="#7a5200" stroke-width="3"/></svg><span class="cl-place">#1</span><span class="cl-big">Victory Royale</span>`,
+ loseHTML:(w,n)=>`<span class="cl-k">Eliminated in ${esc(w)}</span><span class="cl-place">#${n}</span><span class="cl-big2">Run it back?</span>`,
+ hpHTML:(hp,sh,mh,ms)=>`<div class="cl-bars" role="img" aria-label="Health ${hp} of ${mh}, shield ${sh} of ${ms}"><div class="cl-bar sh"><i style="width:${100*sh/ms}%"></i><b>${sh}</b></div><div class="cl-bar hp"><i style="width:${100*hp/mh}%"></i><b>${hp}</b></div></div>`,
+ css:`#tab-climb{order:3;grid-column:1/-1!important}.cl-hpwrap{margin:6px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cl-card .cl-hpwrap{justify-content:center}.cl-bars{display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px;max-width:340px}
+.cl-bar{position:relative;height:16px;background:#26345e;transform:skewX(-14deg);border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.cl-bar.sh{height:12px}.cl-bar i{display:block;height:100%;transition:width .45s ease}
+.cl-bar.hp i{background:linear-gradient(#7af08a,#2fbf4a)}.cl-bar.sh i{background:linear-gradient(#8fd2ff,#2b8cff)}
+.cl-bar b{position:absolute;right:8px;top:50%;transform:translateY(-50%) skewX(14deg);font-family:var(--cond);font-size:13px;color:#fff;text-shadow:0 1px 2px #000}.cl-bar.sh b{font-size:11px}
+.cl-hold{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:8px;background:#fff3c4;border:2px solid #e0a800;font-family:var(--cond);font-size:13px;text-transform:uppercase}.cl-hold .cl-ic{width:26px;height:26px}
+.cl-stage{background:#1f5fd6;color:#fff}
+.cl-timer{height:8px;border-radius:5px;background:#e3e9f5;overflow:hidden;margin:-4px 0 12px}.cl-timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c04bff,#7b2cff);transform-origin:left;animation:clT linear forwards}@keyframes clT{to{transform:scaleX(0)}}
+.cl-path{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.cl-path li{counter-increment:s;display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;background:#eef3fc}
+.cl-path li::before{content:counter(s);font-family:var(--cond);font-weight:800;font-size:18px;color:#1f5fd6;min-width:18px}
+.cl-path li b{font-family:var(--cond);font-size:18px;text-transform:uppercase}.cl-path li span{color:#5a6787;font-size:14px}
+.cl-path li.done{background:#fff6d6}.cl-path li.done::before{content:"✓";color:#c99a00}
+.cl-daily{padding:10px 12px;border-radius:10px;background:#eef3fc;font-size:15px}
+.cl-rules{padding-left:20px}.cl-rules li{margin:6px 0}
+.cl-card{text-align:center}.cl-card h2{margin:4px 0}.cl-k{font-family:var(--cond);font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5a6787}
+.cl-warn{font-weight:700;color:#7b2cff;margin:6px 0}.cl-heal{font-weight:700;color:#2c8a43}
+.cl-pick{font-weight:700;margin:14px 0 6px}.cl-loot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:2px solid #cfd9ee;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.cl-item.rare{border-color:#e0a800;background:#fffbea;box-shadow:0 0 0 3px rgba(224,168,0,.25)}
+.cl-item:hover:not(:disabled){border-color:#1f5fd6}.cl-item.on{border-color:#2fbf4a;background:#effbf1}.cl-item:disabled:not(.on){opacity:.45}
+.cl-item b{font-family:var(--cond);font-size:16px;text-transform:uppercase}.cl-item span{font-size:13px;color:#5a6787}.cl-ic{width:44px;height:44px}
+.cl-msg{font-size:15px;font-weight:700;color:#5a6787;margin-left:6px}
+.cl-flash{position:fixed;inset:0;pointer-events:none;z-index:50;box-shadow:inset 0 0 90px 30px rgba(170,60,255,.55);animation:clF .6s ease-out forwards}@keyframes clF{to{opacity:0}}
+.cl-end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 14px}
+.cl-crown{width:86px}.cl-place{font-family:var(--cond);font-weight:800;font-size:64px;line-height:1}.cl-end.win .cl-place{color:#e0a800}
+.cl-big{font-family:var(--cond);font-weight:800;font-size:36px;text-transform:uppercase;color:#e0a800;letter-spacing:1px}.cl-big2{font-family:var(--cond);font-size:22px;text-transform:uppercase}`},KEY=C.pfx+":climb",DKEY=C.pfx+":climbday";
+ const J=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const stats=()=>Object.assign({clRuns:0,clWins:0,clBest:0,clFlawless:0,clNoItems:0,clBadges:0},J(KEY)||{});
+ const snd=n=>{try{window.SND&&n&&SND.play(n)}catch(e){}};
+ const mus=k=>{setTimeout(()=>{try{window.SND&&k&&SND.music(k)}catch(e){}},0)};
+ const RM=matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const today=()=>typeof dayKey!=="undefined"?dayKey:new Date().toISOString().slice(0,10);
+ const seeded=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
+ const st=document.createElement("style");st.textContent=C.css;document.head.appendChild(st);
+ let R=null;
+ /* health */
+ function hpHTML(){return C.hpHTML(R.hp,R.sh,C.maxHp,C.maxSh)+(R.hold?`<span class="cl-hold" title="${esc(R.hold.name)}">${R.hold.icon}<b>${esc(R.hold.name)}</b></span>`:"")}
+ function paintHp(){const h=document.getElementById("cl-hp");if(h)h.innerHTML=hpHTML()}
+ function heal(it){const b={hp:R.hp,sh:R.sh};
+  if(it.full){R.hp=C.maxHp;if(it.fullSh)R.sh=C.maxSh}
+  if(it.hp){const cap=it.hpCap||C.maxHp;if(R.hp<cap){const used=Math.min(cap-R.hp,it.hp);R.hp+=used;if(it.over&&C.maxSh&&R.hp>=C.maxHp)R.sh=Math.min(C.maxSh,R.sh+(it.hp-used))}
+   else if(it.over&&C.maxSh&&R.hp>=C.maxHp)R.sh=Math.min(C.maxSh,R.sh+it.hp)}
+  if(it.sh&&C.maxSh){const cap=it.shCap||C.maxSh;if(R.sh<cap)R.sh=Math.min(cap,R.sh+it.sh)}
+  return (R.hp-b.hp)+(R.sh-b.sh)}
+ function hurt(n){let left=n;if(R.sh){const s=Math.min(R.sh,left);R.sh-=s;left-=s}R.hp=Math.max(0,R.hp-left)}
+ /* questions */
+ const rnd=()=>R.rnd();
+ function pick(tiers){for(let tries=0;tries<6;tries++){const t=tiers[Math.floor(rnd()*tiers.length)];
+   const pool=Q.filter(q=>q.t===t&&!R.used.has(q.id)&&(!C.okQ||C.okQ(q)));if(pool.length){const q=pool[Math.floor(rnd()*pool.length)];R.used.add(q.id);return withOpts(q,rnd)}}
+  const any=Q.filter(q=>!R.used.has(q.id));const q=any[Math.floor(rnd()*any.length)];R.used.add(q.id);return withOpts(q,rnd)}
+ const stage=()=>C.stages[R.st];
+ const total=C.stages.reduce((a,s)=>a+s.n,0);
+ const alive=()=>{const done=C.stages.slice(0,R.st).reduce((a,s)=>a+s.n,0)+R.i;return Math.max(2,Math.round(100*Math.pow(1-done/total,1.6)))};
+ function hud(){const s=stage(),lab=s.sub2?s.sub2(R.i,R):"";return `<div class="hud cl-hud"><span class="chip cl-stage">${esc(s.name)}</span><span class="score">${lab?esc(lab)+" · ":""}Q${R.i+1} of ${s.n}${C.alive?` · ${C.alive(alive())}`:""}</span></div><div id="cl-hp" class="cl-hpwrap">${hpHTML()}</div>`}
+ /* screens */
+ const tab=document.createElement("button");
+ function setTab(){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===tab)))}
+ function stop(){if(R){clearTimeout(R.tmo);clearInterval(R.tick)}}
+ function view(){stop();S=null;R=null;const s=stats(),d=(J(DKEY)||{})[today()];setTab();mus(C.music.lobby);
+  app.innerHTML=`<h2>${C.name}</h2><p class="muted">${C.blurb}</p>
+   <ol class="cl-path">${C.stages.map((x,k)=>`<li${k<s.clBest?' class="done"':""}><b>${esc(x.name)}</b><span>${esc(x.sub)}${x.timer?` · ${x.timer}s clock`:""}</span></li>`).join("")}</ol>
+   <div class="cl-daily">${d?`<b>Today's run:</b> ${d.won?C.winShare:esc(C.loseShare(d.where,d.place))} · ${d.right}/${d.total} right. A new run comes at midnight.`
+    :`<b>Today's run</b> is the same for everyone, and you get one try. Practice runs are random and unlimited.`}</div>
+   <div class="row" style="margin-top:12px">${d?"":`<button class="btn" id="cl-day">Start today's run</button>`}<button class="btn${d?"":" ghost"}" id="cl-go">Practice run</button></div>
+   <div class="estats" style="margin-top:14px"><div class="estat"><span>Runs</span><b>${s.clRuns}</b></div><div class="estat"><span>${C.winWord}s</span><b>${s.clWins}</b></div><div class="estat"><span>Furthest</span><b>${s.clBest?esc(C.stages[Math.min(s.clBest,C.stages.length)-1].name):"–"}</b></div>${C.badges?`<div class="estat"><span>Badges</span><b>${s.clBadges}</b></div>`:""}</div>
+   <h3 class="ach-h">How it works</h3><ul class="cl-rules">${C.rules.map(r=>`<li>${r}</li>`).join("")}</ul>`;
+  const start=daily=>{R={st:0,i:0,hp:C.maxHp,sh:C.startSh||0,streak:0,right:0,total:0,miss:0,items:0,badges:[],used:new Set(),daily,hold:null,
+   rnd:daily?seeded(C.pfx+":"+today()):Math.random};S={mode:"climb"};if(C.setup)C.setup(R);stageCard()};
+  document.getElementById("cl-go").onclick=()=>start(false);const dy=document.getElementById("cl-day");if(dy)dy.onclick=()=>start(true)}
+ function stageCard(){const s=stage();snd(C.sndStage);mus((C.music.calm||C.music.stage)[R.st]);
+  let loot=[];if(R.st>0&&!s.center&&!s.noLoot){const bag=C.loot.filter(it=>!(it.hold&&R.hold)).flatMap(it=>Array(it.w).fill(it));
+   for(let g=0;loot.length<2&&g<50;g++){const it=bag[Math.floor(rnd()*bag.length)];if(!loot.includes(it))loot.push(it)}}
+  const intro=typeof s.intro==="function"?s.intro(R):s.intro,prev=C.stages[R.st-1];
+  app.innerHTML=`<div class="cl-card"><span class="cl-k">${R.daily?"Today's run · ":""}Stage ${R.st+1} of ${C.stages.length}</span><h2>${esc(s.name)}</h2><p>${intro}</p>
+   ${s.timer?`<p class="cl-warn">${C.timerText(s.timer)}</p>`:""}${s.noStreak&&!(prev&&prev.noStreak)?`<p class="cl-warn">${C.noStreakText}</p>`:""}
+   <div id="cl-hp" class="cl-hpwrap">${hpHTML()}</div>
+   ${R.note?`<p class="cl-heal">${R.note}</p>`:""}${s.center?`<p class="cl-heal">${C.centerText}</p>`:""}
+   ${loot.length?`<p class="cl-pick">${C.lootText}</p><div class="cl-loot">${loot.map((it,k)=>`<button class="cl-item${it.hold?" rare":""}" type="button" data-k="${k}">${it.icon}<b>${esc(it.name)}</b><span>${esc(it.desc)}</span></button>`).join("")}</div>`:""}
+   <div class="row" style="margin-top:14px"><button class="btn" id="cl-next">${R.st?"Keep going":"Let's go"}</button></div></div>`;
+  R.note=null;if(s.center){heal({full:true});setTimeout(()=>{paintHp();snd(C.sndHeal)},350)}
+  const nx=document.getElementById("cl-next");nx.onclick=()=>{R.i=0;question()};
+  app.querySelectorAll(".cl-item").forEach(b=>b.onclick=()=>{const it=loot[+b.dataset.k];if(it.hold)R.hold=it;else heal(it);R.items++;paintHp();snd(C.sndHeal);
+   app.querySelectorAll(".cl-item").forEach(x=>{x.disabled=true;x.classList.toggle("on",x===b)});nx.focus()});
+  nx.focus()}
+ function question(){const s=stage();mus(C.music.stage[R.st]);const q=(s.gen&&s.gen(R,rnd))||pick(s.tiers);R.cur=q;R.done=false;
+  app.innerHTML=`<div id="cl-q">`+hud()+(s.timer?`<div class="cl-timer"><i style="animation-duration:${s.timer}s"></i></div>`:"")+
+   (q.era&&typeof shownLabel==="function"&&shownLabel(q)?`<span class="era">${esc(shownLabel(q))}</span>`:"")+`<div>${chip(q.t)}</div>`+
+   (q.clue?`<p class="clue">${esc(q.q)}</p>`:`<p class="q">${esc(q.q)}</p>`)+
+   `<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-o="${esc(o)}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer_(b));
+  if(s.timer){const end=Date.now()+s.timer*1000;R.tmo=setTimeout(()=>answer_(null),s.timer*1000);
+   R.tick=setInterval(()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=3&&l>0)snd("tap");if(l<=0)clearInterval(R.tick)},1000)}}
+ function answer_(btn){if(!R||R.done||!document.getElementById("cl-q"))return;R.done=true;stop();const q=R.cur,ok=!!btn&&btn.dataset.o===q.a,s=stage();
+  app.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.o===q.a)b.classList.add("right");else if(b===btn)b.classList.add("wrong");else b.classList.add("dim")});
+  const tb=app.querySelector(".cl-timer i");if(tb)tb.style.animationPlayState="paused";
+  R.total++;let msg="";
+  if(ok){R.right++;R.streak++;snd("correct");
+   if(R.streak%3===0&&!s.noStreak){const got=heal(C.streakHeal);if(got)msg=C.streakText(got)}
+   if(!q.gen)try{window.__nolog=1;C.collect&&C.collect(q)}catch(e){}finally{window.__nolog=0}}
+  else{R.streak=0;R.miss++;const d=Math.round(C.dmg[q.t]*(s.mult||1));hurt(d);msg=(btn?"":C.timeoutText+" ")+C.hurtText(d);snd(C.sndHurt);
+   if(!RM){const v=document.createElement("div");v.className="cl-flash";document.body.appendChild(v);setTimeout(()=>v.remove(),600)}
+   if(R.hp<=0&&R.hold){msg+=` ${C.reviveText}`;R.hold=null;R.hp=C.reviveHp;R.sh=0;setTimeout(()=>snd(C.sndHeal),500)}}
+  try{window.__alog&&__alog("climb-"+(R.st+1),q,ok)}catch(e){}
+  paintHp();const out=R.hp<=0,last=R.i+1>=s.n,won=last&&R.st+1>=C.stages.length&&!out;
+  document.getElementById("after").innerHTML=`<div class="explain" style="border-color:${ok?"var(--right)":"var(--wrong)"}">
+    <span class="verdict" style="color:${ok?"var(--right)":"var(--wrong)"}">${ok?"Hit!":btn?"Missed.":"Time's up!"}${msg?` <span class="cl-msg">${msg}</span>`:""}</span>
+    <p>${esc(q.e)}</p><span class="src">${q.gen?"":esc(q.id)+" · "}Source: ${srcLink(q.s)}${q.gen?"":` · <button class="rep-btn" type="button" data-q="${esc(q.id)}" aria-label="Report this question">🚩 Report</button>`}</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="next">${out?"See how you did":won?C.winBtn:last?"Clear the stage":"Next question"}</button></div>`;
+  const nb=document.getElementById("next");nb.focus();
+  nb.onclick=()=>{if(out)return end(false);if(last&&s.onClear)s.onClear(R);if(won)return end(true);if(last){R.st++;return stageCard()}R.i++;question()}}
+ function end(won){stop();const s=stats(),reached=won?C.stages.length:R.st+1;s.clRuns++;if(won){s.clWins++;if(!R.miss)s.clFlawless++;if(!R.items)s.clNoItems++}
+  s.clBest=Math.max(s.clBest,reached);s.clBadges+=R.badges.length;put(KEY,s);
+  const where=C.stages[Math.min(reached,C.stages.length)-1].name,place=alive();
+  if(R.daily){const all=J(DKEY)||{};all[today()]={won,where,place,right:R.right,total:R.total,stage:reached};const ks=Object.keys(all).sort();while(ks.length>30)delete all[ks.shift()];put(DKEY,all)}
+  const share=`${C.shareTitle}${R.daily?" · "+today():" (practice)"}\n${won?C.winShare:C.loseShare(where,place)}\n${R.right}/${R.total} right${R.badges.length?` · ${R.badges.length} badge${R.badges.length>1?"s":""}`:""}`;
+  if(won){snd(C.sndWin);if(!RM&&typeof confetti==="function")try{confetti(2600,120)}catch(e){}}else snd(C.sndLose);
+  mus(C.music.lobby);
+  app.innerHTML=`<div class="cl-end ${won?"win":"lose"}">${won?C.winHTML:C.loseHTML(where,place)}${R.badges.length?`<div class="cl-badges">${R.badges.map(b=>C.badgeHTML(b)).join("")}</div>`:""}</div>
+   <div class="estats"><div class="estat"><span>This run</span><b>${R.right}/${R.total}</b></div><div class="estat"><span>${C.winWord}s</span><b>${s.clWins}</b></div><div class="estat"><span>Runs</span><b>${s.clRuns}</b></div></div>
+   <pre class="share" id="share">${esc(share)}</pre>
+   <div class="row"><button class="btn" id="copy">Copy result</button><button class="btn ghost" id="again">Practice run</button><button class="btn ghost" id="back">Back</button><span class="toast" id="toast"></span></div>`;
+  document.getElementById("copy").onclick=()=>copyText(share,"toast",document.getElementById("share"));
+  document.getElementById("again").onclick=()=>{view();document.getElementById("cl-go").click()};
+  document.getElementById("back").onclick=view;S={mode:"climb-end"};
+  try{window.gameAch&&gameAch.check()}catch(e){}}
+ tab.className="tab";tab.setAttribute("role","tab");tab.id="tab-climb";tab.dataset.v="climb";tab.textContent=C.name;
+ const et=document.getElementById("tab-endless");et?et.after(tab):document.querySelector(".tabs").appendChild(tab);
+ tab.onclick=()=>{view();scrollTo({top:0});snd("tab")};
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".tab");if(t&&t!==tab)stop()},true);
+ window.__climb={view,stats,cur:()=>R&&R.cur,run:()=>R};
 })();
 /* XP and levels: worked out from everything saved on this device (dailies, the answer log, Endless,
    achievements, secrets, collections), so play from before levels existed counts and synced saves add up. */
@@ -355,7 +562,7 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
  const C={pfx:"dropin",dayPfx:"dropin3",ekey:"dropin:endless",delay:250,cap:0,
  reach:l=>(l-1)*80000,
  right:{e:2000,m:3000,h:4000,x:5000},wrong:0,mainDone:10000,setDone:4000,mainPerfect:6000,setPerfect:2000,oldRight:1500,oldWrong:0,
- mile:15000,secret:25000,coll:{maxed:10000,chapterDone:80000,legendary:40000},
+ climb:{mult:[1,1.25,1.5,1.75,2.25],win:40000,label:"Storm Runners"},mile:15000,secret:25000,coll:{maxed:10000,chapterDone:80000,legendary:40000},
  title:"Levels",otherLabel:"Topics, Seasons and Where Am I?",findLabel:"Supply drops and the Battle Bus",upSound:"xp",
  stripHTML:(I,f)=>`<span class="xp-lv"><small>Level</small><b>${I.l}</b></span><span class="xp-mid"><span class="xp-track"><span class="xp-fill" style="width:${I.pct}%"></span></span><span class="xp-n">${f(I.into)} / ${f(I.need)} XP</span></span>`,
  bigHTML:(I,f)=>`<span class="xp-lv xp-lv-lg"><small>Level</small><b>${I.l}</b></span><span class="xp-big-n">${f(I.into)} / ${f(I.need)} XP</span>`,
@@ -363,7 +570,7 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
  welcomeTop:I=>`<span class="xp-lv xp-lv-lg" style="margin:0 auto 6px"><small>Level</small><b>${I.l}</b></span>`,
  how:[`Every right answer: ${(2000).toLocaleString()} XP for ${TIERS.e.tier}, up to ${(5000).toLocaleString()} for ${TIERS.x.tier}.`,
   `Finish the Daily Drop: +10,000 (and +6,000 more if it's perfect). Other daily sets: +4,000, perfect +2,000.`,
-  `Endless, Topics, Seasons, Where Am I?, supply drops and the Battle Bus all count, one answer at a time.`,
+  `Storm Runners pays more the further you get (up to 2.25×), plus +40,000 for a Victory Royale.`,`Endless, Topics, Seasons, Where Am I?, supply drops and the Battle Bus all count, one answer at a time.`,
   `Achievements +15,000, secrets +25,000, maxed passes +10,000, a full chapter +80,000 and Legendary slots +40,000.`],
  rewardsNote:"Every level takes 80,000 XP, and there's no cap. Rewards are on the way: every 10 levels unlocks a chapter's sky and song, with its seasons in between.",
  css:`.xp-strip{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:6px 12px 6px 6px;border:0;border-radius:12px;background:rgba(10,22,58,.55);color:#fff;cursor:pointer;font:inherit;text-align:left;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -395,7 +602,7 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
  const dayRe=new RegExp("^"+C.dayPfx+":(\\d{4}-\\d{2}-\\d{2}):(main|e|m|h|x)$");
  const tierOf=(id,set)=>{const q=QBYID[id];return q&&C.right[q.t]!=null?q.t:(set&&set!=="main"?set:"m")};
  function tally(){
-  const T={daily:0,bonus:0,endless:0,finds:0,other:0,old:0,ach:0,sec:0,coll:0,candy:0,answers:0},got=new Set();
+  const T={daily:0,bonus:0,climb:0,endless:0,finds:0,other:0,old:0,ach:0,sec:0,coll:0,candy:0,answers:0},got=new Set();
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=k&&k.match(dayRe);if(!m)continue;const v=J(k);
    if(!v||!Array.isArray(v.ids)||!Array.isArray(v.marks))continue;const set=m[2];
    v.ids.forEach(id=>got.add(m[1]+"|"+set+"|"+id));v.marks.forEach((ok,j)=>{T.daily+=ok?C.right[tierOf(v.ids[j],set)]:C.wrong;T.answers++});
@@ -405,13 +612,15 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
    const ds=mode==="main"?"main":mode.startsWith("daily-")?mode.slice(6):null;
    if(ds){if(!got.has(d+"|"+ds+"|"+id)){T.daily+=ok?C.right[tierOf(id,ds)]:C.wrong;T.answers++}continue}  // a set still being played counts right away
    if(mode.startsWith("daily"))continue;const xp=ok?C.right[tierOf(id)]:C.wrong;T.answers++;
+   const cm=C.climb&&mode.match(/^climb-(\d+)$/);if(cm){T.climb+=Math.round(xp*(C.climb.mult[+cm[1]-1]||1));continue}
    if(mode==="endless"){T.endless+=xp;ok?eR++:eW++}else if(mode==="crate"||mode==="grass")T.finds+=xp;else T.other+=xp}
   const E=J(C.ekey)||{};const preR=Math.max(0,(E.right||0)-eR),preW=Math.max(0,((E.total||0)-(E.right||0))-eW);
   T.old=preR*C.oldRight+preW*C.oldWrong;T.answers+=preR+preW;
+  if(C.climb)T.climb+=((J(P+":climb")||{}).clWins||0)*C.climb.win;
   T.ach=((J(P+":ach")||[]).length)*C.mile;T.sec=((J(P+":secrets")||[]).length)*C.secret;
   const cs=Object.assign({},J(P+":collsum")||{},C.extra?C.extra():{});for(const k in C.coll)T.coll+=(+cs[k]||0)*C.coll[k];
   if(C.candy){const c=J(CANDY)||{};T.candy=+c.xp||0}
-  T.base=T.daily+T.bonus+T.endless+T.finds+T.other+T.old+T.ach+T.sec+T.coll;T.total=T.base+T.candy;return T}
+  T.base=T.daily+T.bonus+T.climb+T.endless+T.finds+T.other+T.old+T.ach+T.sec+T.coll;T.total=T.base+T.candy;return T}
  const reach=C.reach,levelOf=t=>{let l=1;while((!C.cap||l<C.cap)&&reach(l+1)<=t)l++;return l};
  const info=t=>{const l=levelOf(t),max=C.cap&&l>=C.cap,a=reach(l),b=max?a:reach(l+1);return {l,max,into:t-a,need:b-a,pct:max?100:Math.min(100,100*(t-a)/(b-a))}};
  /* the level strip under the header */
@@ -455,7 +664,7 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
   else if(t<seen){try{localStorage.setItem(SEEN,JSON.stringify(t))}catch(e){}}last=t}
  Storage.prototype.setItem=function(k,v){si.call(this,k,v);if(this===localStorage&&typeof k==="string"&&k!==SEEN&&(k.startsWith(P+":")||k.startsWith(C.dayPfx+":"))){clearTimeout(timer);timer=setTimeout(()=>check(false,true),C.delay)}};
  /* the Levels page */
- const ROWS=[["daily","Daily sets"],["bonus","Finishing and perfect sets"],["endless","Endless"],["other",C.otherLabel],["finds",C.findLabel],["old","Endless from before levels"],["ach","Achievements"],["sec","Secrets"],["coll","Collections"],["candy","Rare Candy (double EXP)"]];
+ const ROWS=[["daily","Daily sets"],["bonus","Finishing and perfect sets"],["climb",C.climb?C.climb.label:""],["endless","Endless"],["other",C.otherLabel],["finds",C.findLabel],["old","Endless from before levels"],["ach","Achievements"],["sec","Secrets"],["coll","Collections"],["candy","Rare Candy (double EXP)"]];
  function view(){const T=tally(),I=info(T.total);
   app.innerHTML=`<div id="xp-root"><h2>${C.title}</h2><div class="xp-big">${C.bigHTML(I,fmt)}</div>
    <div class="xp-track xp-track-lg"><span class="xp-fill" style="width:${I.pct}%"></span></div>
