@@ -1668,6 +1668,12 @@ D.topple=()=>{[0,.08,.16,.26,.36].forEach((t,k)=>noise({t,dur:.08,vol:.25-k*.03,
 // collection: the Locker
 D.tierUp=()=>{tone({f:520,slide:880,type:"sawtooth",dur:.12,vol:.06,cut:2600});tone({t:.1,f:1320,type:"triangle",dur:.18,vol:.07});noise({dur:.05,vol:.08,type:"highpass",freq:6000})};
 D.rarityUp=(r=1)=>{const b=[0,60,64,67,72][r]||64;noise({dur:.5,vol:.07,type:"bandpass",freq:1200,sweep:6000,q:1.5});[0,4,7,12].forEach((k,i)=>tone({t:.18+i*.07,n:b+k,type:"triangle",dur:.35,vol:.08}));tone({t:.46,n:b+19,type:"sine",dur:.6,vol:.06})};
+D.newYear=()=>{const N=[[0,67,.1],[.12,67,.1],[.24,67,.1],[.36,72,.5],[.9,76,.18],[1.1,74,.18],[1.3,72,.18],[1.5,79,.6],[2.15,77,.14],[2.3,76,.14],[2.45,74,.14],[2.6,79,1.3]];
+ N.forEach(([t,n,d])=>{brass({t,n,dur:d,vol:.07});tone({t,n:n-12,type:"sawtooth",dur:d,vol:.035,cut:1800})});
+ [[0,48],[.36,48],[.9,53],[1.5,55],[2.6,48]].forEach(([t,n])=>tone({t,n,type:"sawtooth",dur:.5,vol:.06,cut:600}));
+ [60,64,67,72].forEach((n,i)=>tone({t:2.6+i*.02,n,type:"sawtooth",dur:1.4,vol:.035,cut:2400,att:.05}));
+ [0,.36,.9,1.5,2.6].forEach(t=>tone({t,f:150,slide:45,type:"sine",dur:.25,vol:.4}));[2.6,2.9,3.15,3.4].forEach(t=>noise({t,dur:.4,vol:.05,type:"bandpass",freq:5000,sweep:2000,q:1}))};
+D.nyPop=()=>{tone({f:120,slide:40,type:"sine",dur:.3,vol:.25});noise({dur:.08,vol:.12,type:"bandpass",freq:900,q:.8});for(let i=0;i<6;i++)noise({t:.15+i*.05+Math.random()*.03,dur:.03,vol:.05,type:"highpass",freq:6000})};
 D.maxTier=()=>{[[60,0],[64,.12],[67,.24],[72,.36]].forEach(([n,t])=>{tone({t,n,type:"sawtooth",dur:.16,vol:.06,cut:3000});tone({t,n:n-12,type:"square",dur:.16,vol:.04,cut:1500})});
   [72,76,79,84].forEach(n=>tone({t:.5,n,type:"sawtooth",dur:.9,vol:.045,att:.02,cut:3500}));tone({t:.5,f:65,slide:40,type:"sine",dur:.5,vol:.3});noise({t:.5,dur:.6,vol:.08,type:"highpass",freq:5000})};
 D.busHorn=()=>{[0,.26].forEach(t=>[349,440].forEach(f=>[-8,8].forEach(dt=>tone({t,f,type:"sawtooth",dur:.2,vol:.06,cut:1300,detune:dt,bus:verb()}))));noise({t:.1,dur:1.4,vol:.05,type:"bandpass",freq:500,sweep:900,q:.7})};
@@ -1894,6 +1900,41 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
  const fe=endlessAnswer;endlessAnswer=function(btn){const q=S&&S.cur,ok=!!q&&btn&&btn.dataset.o===q.a;const r=fe.apply(this,arguments);if(q)log("endless",q,ok);return r};
  const wrap=(o,mode)=>{const w=window[o];if(w&&w.collect&&!w.collect.__l){const f=w.collect;w.collect=function(q){if(!window.__nolog)log(mode,q,true);return f.apply(this,arguments)};w.collect.__l=1}};
  wrap("__locker","crate");wrap("__dex","grass");window.__alog=log;
+})();
+/* New Year's fireworks: the first time the game is opened on January 1 (local time), once per year. Tap to close. */
+(()=>{const C={pfx:"dropin",top:"Happy New Year!",snd:"maxTier",ms:9000,colors:["#ffe14d","#3d8bff","#b04bff","#4ee35a","#ff6b6b","#5fe3ff"],css:`#ny{position:fixed;inset:0;z-index:20000;pointer-events:none;transition:opacity .4s}
+#ny.out{opacity:0}#ny canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny-t{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:auto;width:max-content;max-width:94vw;padding:14px 34px 16px;border-radius:18px;background:rgba(8,14,40,.6);animation:nyIn 1s ease-out both;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.ny-x{position:absolute;top:6px;right:8px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer;opacity:.8;padding:4px}.ny-x:hover{opacity:1}
+.ny-t span{display:block;white-space:nowrap}.ny-t b{display:block;line-height:1}
+@keyframes nyIn{from{opacity:0;transform:translate(-50%,-40%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.ny-t{animation:none}}
+.ny-t span{font-family:var(--cond);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:1px;color:#ffe14d}.ny-t b{font-family:var(--cond);font-weight:800;font-size:76px}`},K=C.pfx+":newyear";
+ function show(year){if(document.getElementById("ny"))return;year=year||new Date().getFullYear();
+  const RM=matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const o=document.createElement("div");o.id="ny";o.setAttribute("role","dialog");o.setAttribute("aria-label",`Happy New Year ${year}`);
+  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="ny-t"><button class="ny-x" type="button" aria-label="Close">✕</button><span>${C.top}</span><b>${year}</b></div>`;
+  const st=document.createElement("style");st.textContent=C.css;o.appendChild(st);document.body.appendChild(o);
+  const cv=o.querySelector("canvas"),x=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);let W,H;
+  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
+  const cols=C.colors,P=[],R=[];let t0=performance.now(),next=0,raf,done=false;const phone=W<600;
+  try{window.SND&&SND.play("newYear")}catch(e){}let lastPop=0;
+  function launch(){R.push({x:W*(.15+Math.random()*.7),y:H,vx:(Math.random()-.5)*1.2,vy:-(H*.0105+Math.random()*H*.004),c:cols[Math.random()*cols.length|0],ty:H*(.15+Math.random()*.3)})}
+  function burst(r){const now=performance.now();if(now-lastPop>250){lastPop=now;try{window.SND&&SND.play("nyPop")}catch(e){}}const n=phone?46:80,ring=Math.random()<.35;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=ring?3.2:1+Math.random()*3.4;
+   P.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:Math.random()<.2?"#fff":r.c})}}
+  function frame(now){const el=now-t0;x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,W,H);x.globalCompositeOperation="lighter";
+   if(el<C.ms&&now>next){launch();if(Math.random()<.4)launch();next=now+380+Math.random()*420}
+   for(let i=R.length-1;i>=0;i--){const r=R[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.06;x.fillStyle=r.c;x.fillRect(r.x-1,r.y-1,2.5,5);if(r.vy>=0||r.y<=r.ty){burst(r);R.splice(i,1)}}
+   for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life-=.012;
+    if(p.life<=0){P.splice(i,1);continue}x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill()}
+   x.globalAlpha=1;if(!done&&(el<C.ms||P.length||R.length))raf=requestAnimationFrame(frame)}
+  if(!RM)raf=requestAnimationFrame(frame);
+  const close=()=>{if(done)return;done=true;cancelAnimationFrame(raf);o.classList.add("out");removeEventListener("resize",size);setTimeout(()=>o.remove(),400)};
+  o.querySelector(".ny-x").onclick=close;addEventListener("keydown",function k(e){if(e.key==="Escape"||e.key==="Enter"){close();removeEventListener("keydown",k)}});
+  setTimeout(close,RM?6000:C.ms+3000)}
+ window.__ny={show};
+ const d=new Date();if(d.getMonth()===0&&d.getDate()===1){let last=null;try{last=localStorage.getItem(K)}catch(e){}
+  if(last!==String(d.getFullYear())){try{localStorage.setItem(K,String(d.getFullYear()))}catch(e){}setTimeout(()=>show(d.getFullYear()),700)}}
 })();
 /* Harder-and-harder mode: stages that climb in difficulty, with a health bar that wrong answers chip away at.
    Daily runs use a seed from the date, so everyone gets the same questions and loot that day. */
