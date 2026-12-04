@@ -312,7 +312,7 @@ SEASONS.push(
  ["m","What was Chapter 5 Season 1 called?","Underground",["Flipped","Wilds","Myths & Mortals"],"Update v28.00 launched December 3, 2023.",G+"Update_v28.00"],
  ["m","Where did Chapter 5's trains run to?","Grand Station at Reckless Railways",["Lavish Lair","Snooty Steppes","Brutal Boxcars"],"They carried players around the Island.",G+"Update_v28.00"],
  ["m","Which new Locker category came with Chapter 5?","Cars",["Kicks","Sidekicks","Jam Tracks"],"Car bodies, decals and wheels \"grant no competitive advantage\".",G+"Update_v28.00"],
- ["m","What shield came in Chapter 5 Season 1 with infinite health?","Ballistic Shield",["Groot's Bramble Shield","Captain America's Shield","Shield Bubble Jr."],"You could fire a pistol while holding it.",G+"Update_v28.00"],
+ ["m","What shield came in Chapter 5 Season 1 with infinite health, so it could never be destroyed?","Ballistic Shield",["Groot's Bramble Shield","Captain America's Shield","Shield Bubble Jr."],"Taking 150 or more damage didn't break it, but knocked it aside and stunned the holder for 2 seconds. You could fire a pistol while holding it.",G+"Update_v28.00"],
  ["m","Which fruit from Chapter 5 Season 1 gives shield and low gravity?","FlowBerry",["Slap Berry","Klomberry","Hop Flower"],"It restores shield for nearby teammates too.",G+"Update_v28.00"],
  ["m","What replaced Daily Quests in Chapter 5 Season 1?","Match Quests",["Snapshot Quests","Milestones","Punchcards"],"You choose one of three at the start of a match.",G+"Update_v28.00"],
  ["h","How much health did the Chapter 2 Motorboat have?","800",["500","1,000","1,500"],"Its missiles dealt 35 damage.",G+"Update_v11.00"],
