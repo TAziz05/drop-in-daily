@@ -419,7 +419,7 @@ YS.checkFirst=async function(onWin){
    return out}
  function summary(){const ps=PASS.filter(g=>QN[g.id]);const maxed=ps.filter(g=>tier(g.id)>=QN[g.id]);
    const chapterDone=CHAPTERS.filter(c=>{const x=ps.filter(g=>g.ch===c);return x.length&&x.every(g=>tier(g.id)>=QN[g.id])}).length;
-   return {tiers:ps.reduce((a,g)=>a+tier(g.id),0),maxed:maxed.length,passes:ps.length,chapterDone,legendary:SLOTS.filter((_,i)=>rarOf(slotPts(i),i)===4).length}}
+   return {maxedIds:maxed.map(g=>g.id),chDone:CHAPTERS.filter(c=>{const x=ps.filter(g=>g.ch===c);return x.length&&x.every(g=>tier(g.id)>=QN[g.id])}),tiers:ps.reduce((a,g)=>a+tier(g.id),0),maxed:maxed.length,passes:ps.length,chapterDone,legendary:SLOTS.filter((_,i)=>rarOf(slotPts(i),i)===4).length}}
  let tEl=null,tT=0;
  function note(r){if(!r)return;
    if(r.slot){const s=SLOTS[r.slot.i],x=RAR[r.slot.r];window.SND&&SND.play("rarityUp",r.slot.r);toast(`${x[0]} unlocked!`,`Your ${s[1]} slot in the Locker is now ${x[0]}.`,x[2])}

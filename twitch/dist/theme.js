@@ -60,7 +60,7 @@ home=function(){_home();app.querySelectorAll(".diff").forEach(b=>{const t=b.data
   const d=store.get(keyFor(t)),qs=todays(t);if(d&&d.ids&&d.ids.join()===qs.map(q=>q.id).join()||inProgress(t,qs))startDaily(t);else dropIn(()=>startDaily(t),true)}})};
 question=function(){_q();decorateHud()};
 function onAnswer(btn,ok,t,label){
-  if(ok){dmgNum(btn,"+"+XP[t],t==="m");pushFeed(`<b>You</b>${CROSS(TC[t])}<span>${label}</span>`,TC[t])}
+  if(ok){dmgNum(btn,String(XP[t]),t==="m");pushFeed(`<b>You</b>${CROSS(TC[t])}<span>${label}</span>`,TC[t])}
   else{hurt();pushFeed(`<b>You</b>${BOLT}<span>took storm damage</span>`,"#c04bff")}
 }
 answer=function(btn){const q=S.qs[S.i],ok=btn.dataset.o===q.a;_a(btn);decorateHud();onAnswer(btn,ok,q.t,`Q${S.i+1} · ${TIERS[q.t].tier}`)};
@@ -68,7 +68,7 @@ endlessAnswer=function(btn){const q=S.cur,ok=btn.dataset.o===q.a;_ea(btn);onAnsw
   if(ok&&S.streak>=3)pushFeed(`<b>${S.streak}</b><span>question streak</span>`,"#ffe14a")};
 results=function(fresh){_r(fresh);
   const n=S.marks.filter(Boolean).length,t=S.qs.length,place=PLACE(n,t),title=app.querySelector(".result-title");if(!title)return;
-  const xp=S.qs.reduce((a,q,k)=>a+(S.marks[k]?XP[q.t]:0),0),max=S.qs.reduce((a,q)=>a+XP[q.t],0);
+  const xp0=S.qs.reduce((a,q,k)=>a+(S.marks[k]?XP[q.t]:0),0),max0=S.qs.reduce((a,q)=>a+XP[q.t],0),xp=window.__xp?(fresh?__xp.setGain():__xp.est(S.qs,S.marks)):xp0,max=xp0?xp*max0/xp0:max0;
   const acc=[];
   if(n===t)acc.push(["#f2c200","Victory Royale","Every answer landed"]);
   const xi=S.qs.findIndex(q=>q.t==="x");if(xi>=0&&S.marks[xi])acc.push(["#c99a00","Mythic Mind","Cracked the Impossible one"]);
