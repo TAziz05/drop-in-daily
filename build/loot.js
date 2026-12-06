@@ -45,7 +45,7 @@ SEASONS.push(
  ["m","Which item is \"a potion with insulating properties\"?","Shield Potion",["Slurp Juice","Chug Jug","Med Mist"],"It restores up to 50 Shield.",G+"Shield_Potion"],
  ["m","Which item \"works wonders\" and \"restores all of your health gradually\"?","Med Kit",["Bandage","Chug Jug","Cozy Campfire"],"It heals 100 Health over 9 seconds.",G+"Med_Kit"],
  ["x","What do the game files call the Chapter 5 Med Kit?","Paprika Med Box",["Health Crate","First Aid Plus","Red Box"],"It pings its spot to your squad when thrown.",G+"Med_Kit"],
- ["h","Up to how much health can Bandages heal you?","75",["50","100","25"],"Each one heals 15.",G+"Bandage"],
+ ["h","Before Infinite, up to how much health could Bandages heal you?","75",["50","100","25"],"Each one heals 15. Infinite removed the cap.",G+"Bandage"],
  ["x","Which accolade do you get for using your first Bandage of a match?","Actually Use Bandages",["Patched Up","First Aid","Wrapped Up"],"It's existed since Chapter 5 Season 2.",G+"Bandage"],
  ["m","Which item is \"an audiovisual classic that causes enemies to dance\"?","Boogie Bomb",["Shockwave Grenade","Stink Bomb","Party Popper"],"Taking damage ends the dance early.",G+"Boogie_Bomb"],
  ["x","Which two items beat the Boogie Bomb in Donation Station votes?","Combat Shotgun and Rift-To-Go",["Drum Gun and Grappler","Boom Bow and Jetpack","Minigun and Port-a-Fort"],"It lost both votes.",G+"Boogie_Bomb"],
