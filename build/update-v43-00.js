@@ -21,9 +21,9 @@ SEASONS.splice(i+1,0,{id:"C7MS",ch:"Chapter 7",name:"Mini Season",sub:"Treasure 
  ["h","What record does Crossbones Isle hold among Battle Royale maps?","The smallest to date",["The largest to date","The most named locations","The first with no water"],"It's also entirely toon-shaded.",CI],
  ["h","How much Effective Health does a Golden Apple grant, as of November 2026?","40",["50","25","75"],"Any overheal spills into Shield. It changed in Update v43.00.",U],
  ["x","Crossbones Isle is the second entirely toon-shaded Battle Royale map. Which was first?","Springfield Island",["Athena","Pinecone Peninsula","Lil Oasis"],"Springfield came with Fortnite | The Simpsons.",CI],
- ["x","Where does this season sit in Chapter 7?","Its fifth and final season",["Its fourth season","Its sixth season","Its first of two mini seasons"],"Chapter 7's end event is set for December 5, 2026.",TH],
+ ["x","Where does this season sit in Chapter 7?","Its fifth and final season",["Its fourth season","Its sixth season","Its first of two mini seasons"],"Chapter 7 ended with the Out of Time event on December 5, 2026.",TH],
  ["x","Which two One Piece characters were featured in this season's Battle Pass?","Portgas D. Ace and Nico Robin",["Monkey D. Luffy and Nami","Roronoa Zoro and Sanji","Usopp and Tony Tony Chopper"],"Jonesy, Cuddle Team Leader and Charlotte got anime looks.",U],
- ["x","Which style did gifting this season's Battle Pass unlock for both players?","Dark Kawaii Team Leader",["Dark Cuddle Team Leader","Kawaii Jonesy","Ghost Charlotte"],"Kawaii Team Leader spawns at Fortune's Fort.",TH]
+ ["x","Which style did gifting this season's Battle Pass unlock for both players?","Dark Kawaii Team Leader",["Dark Cuddle Team Leader","Kawaii Jonesy","Ghost Charlotte"],"Kawaii Team Leader spawned at Fortune's Fort.",TH]
 ]});
 const add=(id,...q)=>{const S=SEASONS.find(s=>s.id===id);if(!S)throw new Error("no group "+id);S.qs.push(...q)};
 add("SPRITES",

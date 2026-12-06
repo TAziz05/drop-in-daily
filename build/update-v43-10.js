@@ -5,7 +5,7 @@ const add=(id,...q)=>{const S=SEASONS.find(s=>s.id===id);if(!S)throw new Error("
 add("C7MS",
  ["e","Which One Piece pirate arrived as this season's Boss at Buggy's Beachhead?","Buggy",["Arlong","Crocodile","Dracule Mihawk"],"He arrived on Captain's Day, November 12, 2026, with Update v43.10.",U],
  ["e","Which two virtual singers arrived on this season's Captain's Day on November 15, 2026?","Hatsune Miku and Kasane Teto",["Hatsune Miku and Kagamine Rin","Kasane Teto and Megurine Luka","Kagamine Len and Megurine Luka"],"They brought The Leekcapper and the Flapjack Rifle into the loot pool.",U],
- ["e","Which virtual singer headlined this season's TWINDRILL DIVA Music Mini-Pass?","Kasane Teto",["Hatsune Miku","Kagamine Rin","Megurine Luka"],"Buying the pass unlocks her Outfit right away.",KT],
+ ["e","Which virtual singer headlined this season's TWINDRILL DIVA Music Mini-Pass?","Kasane Teto",["Hatsune Miku","Kagamine Rin","Megurine Luka"],"Buying the pass unlocked her Outfit right away.",KT],
  ["m","At which new POI did Hatsune Miku and Kasane Teto arrive this season?","Friendship Villa",["Melody Manor","Harmony Harbor","Encore Cove"],"They arrived on Captain's Day, November 15, 2026.",U],
  ["m","Which musician arrived on this season's second Captain's Day, bringing his own SMG?","Lil Uzi Vert",["Travis Scott","Playboi Carti","Lil Yachty"],"His weapon was Lil Uzi Vert's Lil' SMG (November 8, 2026).",TH],
  ["m","Which Mythic did you get for defeating Buggy this season?","Special Buggy Ball",["Buggy's Flying Knives","Clown Cannon","Chop-Chop Blade"],"He also dropped the Lever Action Shotgun.",U],
