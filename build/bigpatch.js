@@ -15,7 +15,7 @@ SEASONS.push(
  ["m","How many Klomberries can a Klombo eat at a time?","2",["1","3","5"],"It sometimes shoots an item out of its blowhole afterward.",G+"Klombo"],
  ["m","What happens when you stand on a Klombo's blowhole?","You're launched up and can redeploy your glider",["You get healed","You're swallowed","You ride it"],"It's a free launch across the island.",G+"Klombo"],
  ["m","What do you get if you feed a Klombo an Exotic item?","A Legendary item",["A Mythic item","Nothing","Two Exotic items"],"Feeding it a Victory Crown returns nothing.",G+"Klombo"],
- ["m","What does a Klombo give back if you feed it a Victory Crown?","Nothing",["A Mythic weapon","A new Victory Crown","500 Bars"],"Don't feed your crown to a Klombo.",G+"Klombo"],
+ ["m","Before Infinite, what did a Klombo give back if you fed it a Victory Crown?","Nothing",["A Mythic weapon","A new Victory Crown","500 Bars"],"Don't feed your crown to a Klombo.",G+"Klombo"],
  ["m","How many Meat does a Wolf drop?","3",["1","2","5"],"Wolves have 250 HP.",G+"Wildlife"],
  ["m","What does a Boar drop besides Meat?","Mushrooms",["Bandages","Apples","Shield Potions"],"Boars drop 2 Meat and 2 Mushrooms.",G+"Wildlife"],
  ["m","Which boss summons Shade Wolves?","Cerberus",["Hades","Zeus","Medusa"],"Shade Wolves were in Chapter 5 Season 2.",G+"Wildlife"],
