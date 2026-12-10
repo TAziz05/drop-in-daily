@@ -1,0 +1,9 @@
+# Drop-In Daily reference pictures
+
+In-game and promotional pictures of Fortnite locations, used as references when drawing the season horizons and skies in Drop-In Daily.
+
+- The pictures are numbered in the order they were collected, roughly Chapter 5 → Chapter 4 → Chapter 3 → Chapter 2 → Chapter 1.
+- This branch is kept apart from `main`: it isn't part of the website or the game builds.
+- All Fortnite imagery belongs to Epic Games. Drop-In Daily is an unofficial fan project by TAziz322, not affiliated with or endorsed by Epic Games.
+
+Coded with Claude (Opus 5.5) by Anthropic.
