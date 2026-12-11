@@ -66,7 +66,7 @@ const SEASONS=[
  ["m","What was Season 5's slogan?","Worlds Collide",["Darkness Rises","Out of Time","New World"],"Rifts brought objects and places from other worlds."],
  ["h","Which location was replaced by the Lazy Links golf club?","Anarchy Acres",["Moisty Mire","Wailing Woods","Flush Factory"],"Lazy Links was a luxury golf club."],
  ["h","What replaced Moisty Mire in Season 5?","A desert",["A lake","A jungle","A volcano"],"The swamp became the Mesa biome."],
- ["h","What dropped onto a mountain near Snobby Shores?","A Viking village",["A pirate ship","A castle","A UFO"],"It came with a large Viking ship."],
+ ["h","What dropped onto a mountain near Snobby Shores?","A Viking village",["A haunted mansion","A castle","A UFO"],"It came with a large Viking ship."],
  ["h","Which giant object came back from the real world through a rift?","The Durrr Burger head",["The Tomato head","The Pizza Pit sign","The Llama statue"],"It landed on a hill near Pleasant Park."],
  ["h","Which cosmetic type debuted with the Season 5 Battle Pass?","Toys",["Pets","Wraps","Lobby Music"],"Toys were new for Season 5."],
  ["h","Which temple-themed location was added in Season 5?","Tomato Temple",["Lucky Temple","Summit Temple","Shuffled Shrines"],"It joined Paradise Palms and Lazy Links."],
