@@ -126,7 +126,7 @@ SEASONS.push(
  ["h","What was Battle Royale first planned as?","A PvP mode for Save the World",["A mobile spin-off","A Creative map","A Gears of War mode"],"Plans changed about two weeks before release."],
  ["x","How much cumulative storm damage starts Storm Sickness?","600",["300","500","800"],"Taking more than 800 eliminates you instantly."],
  ["x","How long can a downed player last before being eliminated?","50 seconds",["30 seconds","60 seconds","90 seconds"],"Or until they take 100 more damage."],
- ["x","How long do you have to take a Reboot Card to a Reboot Van?","4.5 minutes",["90 seconds","3 minutes","10 minutes"],"The rebooted player loses all their items."],
+ ["x","Since Update v18.00 (Chapter 2 Season 8), how long do players have to pick up a fallen teammate's Reboot Card?","4.5 minutes",["90 seconds","3 minutes","10 minutes"],"It was raised from 90 seconds, and cards are now picked up just by walking over them. The rebooted player loses all their items.","https://fortnite.fandom.com/wiki/Rebooting"],
  ["x","Which update made Zero Build an option inside Battle Royale instead of a separate mode?","v39.40",["v19.30","v33.00","v40.00"],"Zero Build adds a Pocket Items slot."],
  ["x","Which development team helped build Battle Royale?","The Unreal Tournament team",["The Gears of War team","The Paragon team","The Infinity Blade team"],"Battle Royale took about two months to build."],
 ]}

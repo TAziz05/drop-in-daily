@@ -4,7 +4,7 @@ SEASONS.push(
  ["e","What are the main zombie-like enemies in Save the World called?","Husks",["Cube Monsters","Fiends","Shadows"],"Husks, Mist Monsters and Bosses are the three enemy types."],
  ["e","How many players can team up in a Save the World mission?","4",["2","6","8"],"Teams hold one to four players."],
  ["m","What do Storm Shields do in Save the World?","Push back the Storm and create safe zones",["Heal your heroes","Spawn Loot Llamas","Upgrade your traps"],"Homebase is protected by its Storm Shield."],
- ["m","What is the robot who assists you in Save the World called?","Ray",["Peely","Lil' Whip","Kevin"],"She serves as the Commander's assistant.",G+"Ray"],
+ ["m","What is the robot who assists you in Save the World called?","Ray",["Peely","Lil' Whip","Fishstick"],"She serves as the Commander's assistant.",G+"Ray"],
  ["m","What title does the player hold in Save the World?","Commander",["Captain","Agent","Looper"],"The Commander leads Homebase's survivors and heroes."],
  ["m","Which zone comes first in the main campaign, Stand and Fight?","Stonewood",["Plankerton","Canny Valley","Twine Peaks"],"The campaign runs Stonewood, Plankerton, then Canny Valley."],
  ["h","Which zone works as a filler questline after the main campaign?","Twine Peaks",["Canny Valley","Plankerton","Stonewood"],"The Mythic Storm King waits in Twine Peaks."],

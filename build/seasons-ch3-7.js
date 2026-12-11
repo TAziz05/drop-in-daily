@@ -299,7 +299,7 @@ SEASONS.push(
  ["h","In Shattered, who was revealed to have been undercover as The Visitor?","Geno",["The Dark Voyager","Doctor Slone","The Ice King"],"He shot Jones and was revealed as the founder of the Imagined Order.",G+"Shattered"],
  ["x","Whose commands was the Dark Voyager left awaiting at the end of Shattered?","Geno's",["The Ice King's","The Foundation's","The Nothing's"],"Earlier in the event he obliterated the Ice King.",G+"Shattered"],
  ["h","Which icy location was new this season?","Frigid Fortress",["Polar Peak","Grand Glacier","Frosty Flights"],"Dark Dominion and New Sanctuary were also new."],
- ["h","Which ex-IO character had an Elite outfit?","Jules",["Gunnar","Zadie","Dasha"],"Elite Jules was in the pass."],
+ ["h","Which ex-IO character had an Elite outfit?","Jules",["Gunnar","Brutus","Dasha"],"Elite Jules was in the pass."],
  ["h","What did The Foundation (Reforged) get for early pass owners?","Stealth Tech Foundation style",["Gold style","Ice style","Zero Point style"],"It was for March 19–26."],
  ["x","Which new location shares its name with a Showdown Battle Pass outfit?","Squibbly Shores",["Calamari Canyon","Dasha's Den","Windfrost Woods"],"Builder's Barracks was also new."],
  ["x","Which umbrella did your first Victory Royale this season earn you?","New Seven 'Brella",["Fame 'Brella","Dark Cube-rella","Vaultbrella"],"Soft Roller and Enticing Pie were also rewards."],

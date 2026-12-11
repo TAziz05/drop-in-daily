@@ -51,7 +51,7 @@ add("C7MS",
 );
 // More from the v44.00 patch notes: new weapons, Sprites, Gizmos, Ranked and gameplay changes (added Dec 5, 2026).
 add("INFS1",
- ["e","What do you become when you win a match this season?","An Infinite",["A Champion","A Legend","A Boss"],"Each win in a row raises your Infinite Level.",U],
+ ["e","Since Update v44.00, what does a player become when they win a Battle Royale match?","An Infinite",["A Champion","A Legend","A Boss"],"Each win in a row raises your Infinite Level.",U],
  ["e","What does picking up a Victory Crown do this season?","Fully restores your Health and Shield",["Gives you a Mythic weapon","Doubles your XP","Reboots a teammate"],"Crowns can't be carried anymore.",U],
  ["e","Which Ranked rank did everyone start at again this season?","Bronze",["Silver","Gold","Unranked"],"Ranked had a full reset.",U],
  ["m","What ends an Infinite's Run this season?","Getting eliminated",["Leaving the match","Losing your Victory Crown","Dropping your Infinite weapon"],"You can head back to the Lobby and resume your Run later.",U],
