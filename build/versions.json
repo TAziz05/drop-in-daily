@@ -423,5 +423,10 @@
   "v15.31",
   "Dec 10, 2026",
   "Fixed questions from player reports"
+ ],
+ [
+  "v15.32",
+  "Dec 15, 2026",
+  "Levels now match your current XP"
  ]
 ]

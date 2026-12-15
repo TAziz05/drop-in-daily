@@ -721,8 +721,8 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
   const cs=Object.assign({},J(P+":collsum")||{},C.extra?C.extra():{});for(const k in C.coll)T.coll+=(+cs[k]||0)*C.coll[k];
   if(C.candy){const c=J(CANDY)||{};T.candy=+c.xp||0}
   T.base=T.daily+T.bonus+T.climb+T.endless+T.finds+T.other+T.old+T.ach+T.sec+T.coll;
-  let rb=J(P+":xprebal");if(rb==null){rb=J(SEEN)!=null?T.base:0;try{localStorage.setItem(P+":xprebal",JSON.stringify(rb))}catch(e){}}
-  T.rebal=+rb||0;T.total=T.base+T.candy+T.rebal;return T}
+  try{localStorage.removeItem(P+":xprebal")}catch(e){}
+  T.total=T.base+T.candy;return T}
  const reach=C.reach,levelOf=t=>{let l=1;while((!C.cap||l<C.cap)&&reach(l+1)<=t)l++;return l};
  const info=t=>{const l=levelOf(t),max=C.cap&&l>=C.cap,a=reach(l),b=max?a:reach(l+1);return {l,max,into:t-a,need:b-a,pct:max?100:Math.min(100,100*(t-a)/(b-a))}};
  /* the level strip under the header */
@@ -766,7 +766,7 @@ const _ee=endlessEnd;endlessEnd=function(){_ee.apply(this,arguments);SND.music("
   else if(t<seen){try{localStorage.setItem(SEEN,JSON.stringify(t))}catch(e){}}last=t}
  Storage.prototype.setItem=function(k,v){si.call(this,k,v);if(this===localStorage&&typeof k==="string"&&k!==SEEN&&k!==P+":xprebal"&&(k.startsWith(P+":")||k.startsWith(C.dayPfx+":"))){clearTimeout(timer);timer=setTimeout(()=>check(false,true),C.delay)}};
  /* the Levels page */
- const ROWS=[["daily","Daily sets"],["bonus","Finishing and perfect sets"],["climb",C.climb?C.climb.label:""],["endless","Endless"],["other",C.otherLabel],["finds",C.findLabel],["old","Endless from before levels"],["ach","Achievements"],["sec","Secrets"],["coll","Collections"],["candy","Rare Candy (double EXP)"],["rebal","Kept from before the XP rebalance"]];
+ const ROWS=[["daily","Daily sets"],["bonus","Finishing and perfect sets"],["climb",C.climb?C.climb.label:""],["endless","Endless"],["other",C.otherLabel],["finds",C.findLabel],["old","Endless from before levels"],["ach","Achievements"],["sec","Secrets"],["coll","Collections"],["candy","Rare Candy (double EXP)"]];
  function view(){const T=tally(),I=info(T.total);
   app.innerHTML=`<div id="xp-root"><h2>${C.title}</h2><div class="xp-big">${C.bigHTML(I,fmt)}</div>
    <div class="xp-track xp-track-lg"><span class="xp-fill" style="width:${I.pct}%"></span></div>
