@@ -21,6 +21,8 @@ module.exports=function(q,S,a){
   t=t.replace(/\bthis mini season\b/gi,"this season");
   t=t.replace(/\bEpic's this season recap\b/g,"Epic's recap of this season");
   t=t.replace(/\ba this season ([^?]+?)\?$/,"a $1 this season?");
+  // "Which Chapter 6 Season 2 outfit ...?" -> "Which outfit ... this season?"
+  t=t.replace(/^Which this season ([^?]+?)\?$/,(m,r)=>/this season/.test(r)?m:`Which ${r} this season?`);
   if(t!==q)t=t[0].toUpperCase()+t.slice(1);
   return t;
 };
